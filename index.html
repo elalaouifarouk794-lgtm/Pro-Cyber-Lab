@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Cyber Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050b18;color:#eaf3ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#09172d;border-bottom:1px solid #087cff}
+header h1{color:#00caff;font-size:27px}
+header p{color:#9db5d5;margin-top:7px}
+.layout{display:flex;min-height:90vh}
+nav{width:210px;background:#081329;padding:20px}
+nav button{display:block;width:100%;padding:14px;margin:7px 0;
+background:#10213d;color:white;border:0;border-radius:8px;
+text-align:left;cursor:pointer}
+nav button:hover{background:#087cff}
+main{flex:1;padding:25px;min-width:0}
+h2{margin-bottom:18px}
+.panel{background:#0d1a31;border:1px solid #183c69;
+padding:20px;border-radius:12px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#101f3c;padding:18px;border:1px solid #244775;border-radius:12px}
+.card h3{color:#00caff;margin-bottom:10px}
+button.action{background:#087cff;color:white;padding:11px 18px;
+border:0;border-radius:7px;cursor:pointer;margin-top:12px}
+button.action:hover{background:#00a6ff}
+input{width:100%;padding:12px;margin:10px 0;background:#071225;
+border:1px solid #31547e;border-radius:7px;color:white}
+.result{padding:12px;margin-top:12px;background:#071225;border-radius:7px;white-space:pre-wrap}
+.green{color:#35e98a}.red{color:#ff6262}
+.progress{height:12px;background:#243650;border-radius:20px;margin:12px 0}
+.bar{height:100%;width:0;background:#00d5ff;border-radius:20px}
+.small{color:#9bb1d0;font-size:14px;line-height:1.6}
+section{display:none}
+section.active{display:block}
+footer{text-align:center;padding:20px;color:#7890b3}
+@media(max-width:650px){
+.layout{display:block}nav{width:100%;display:grid;grid-template-columns:1fr 1fr}
+main{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ PRO CYBER LAB</h1>
+<p>Learn • Practice • Protect | Web Security Academy</p>
+</header>
+
+<div class="layout">
+<nav>
+<button onclick="show('home')">🏠 Dashboard</button>
+<button onclick="show('labs')">🧪 Laboratories</button>
+<button onclick="show('scanner')">🔎 Lab Scanner</button>
+<button onclick="show('learn')">📚 Tutorials</button>
+<button onclick="show('about')">🛡️ About</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+<div class="panel">
+<h2>Welcome to Pro Cyber Lab!</h2>
+<p class="small">Learn web security through safe and interactive challenges.</p>
+<h3 style="margin-top:20px">Your Experience: <span id="xp">0</span> XP</h3>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="small" id="level">Level: Beginner</p>
+</div>
+
+<h2>Training Modules</h2>
+<div class="cards">
+<div class="card"><h3>SQL Injection</h3><p>Learn database security.</p></div>
+<div class="card"><h3>XSS</h3><p>Understand browser security.</p></div>
+<div class="card"><h3>IDOR</h3><p>Learn access control.</p></div>
+<div class="card"><h3>CSRF</h3><p>Learn request protection.</p></div>
+</div>
+</section>
+
+<section id="labs">
+<h2>🧪 Interactive Laboratories</h2>
+
+<div class="panel">
+<h3>1. SQL Injection Awareness</h3>
+<p class="small">This simulation detects suspicious input patterns. It does not connect to a database.</p>
+<input id="sql" placeholder="Try a test input...">
+<button class="action" onclick="sqlTest()">Run Simulation</button>
+<div class="result" id="sqlResult">Waiting for input...</div>
+</div>
+
+<div class="panel">
+<h3>2. XSS Awareness</h3>
+<p class="small">Check how a browser should treat untrusted text.</p>
+<input id="xss" placeholder="Enter text to inspect">
+<button class="action" onclick="xssTest()">Inspect Input</button>
+<div class="result" id="xssResult">Waiting for input...</div>
+</div>
+
+<div class="panel">
+<h3>3. IDOR Access Control</h3>
+<p class="small">Only the owner should access their own profile.</p>
+<p>Logged-in user ID: 101</p>
+<input id="userId" value="101" placeholder="Profile ID">
+<button class="action" onclick="idorTest()">Check Permission</button>
+<div class="result" id="idorResult">Waiting...</div>
+</div>
+
+<div class="panel">
+<h3>4. CSRF Protection</h3>
+<p class="small">Simulate a request with and without a security token.</p>
+<button class="action" onclick="csrfTest(true)">Valid Token</button>
+<button class="action" onclick="csrfTest(false)">Missing Token</button>
+<div class="result" id="csrfResult">Waiting...</div>
+</div>
+</section>
+
+<section id="scanner">
+<h2>🔎 Local Lab Scanner</h2>
+<div class="panel">
+<p class="small">This scanner checks a simulated website configuration. It does not send requests to external websites.</p>
+<button class="action" onclick="scan()">Start Security Scan</button>
+<div class="result" id="scanResult">Scanner ready...</div>
+</div>
+</section>
+
+<section id="learn">
+<h2>📚 Security Tutorials</h2>
+<div class="panel">
+<h3>SQL Injection</h3>
+<p class="small">A vulnerability caused by unsafe handling of database queries. Use parameterized queries to prevent it.</p>
+</div>
+<div class="panel">
+<h3>Cross-Site Scripting (XSS)</h3>
+<p class="small">Occurs when untrusted content is executed as browser code. Encode output and avoid unsafe HTML insertion.</p>
+</div>
+<div class="panel">
+<h3>IDOR</h3>
+<p class="small">Insecure Direct Object Reference happens when an application fails to check whether a user has permission to access an object.</p>
+</div>
+<div class="panel">
+<h3>CSRF</h3>
+<p class="small">Cross-Site Request Forgery tricks a browser into sending an unwanted request. Use CSRF tokens and appropriate cookie settings.</p>
+</div>
+</section>
+
+<section id="about">
+<h2>🛡️ About Pro Cyber Lab</h2>
+<div class="panel">
+<h3>Learn. Hack. Protect.</h3>
+<p class="small">An educational cybersecurity platform for beginners.</p>
+<p class="small">All challenges are simulated locally. Practice only on systems you own or have permission to test.</p>
+<p style="margin-top:15px;color:#00caff">Created by Farouk</p>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>PRO CYBER LAB © 2026 | Ethical Hacking Education</footer>
+
+<script>
+let xp = Number(localStorage.getItem("cyberXP")) || 0;
+
+function updateXP(){
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("bar").style.width=(xp%1000)/10+"%";
+ document.getElementById("level").textContent=
+ "Level: "+(xp>=1000?"Expert":xp>=300?"Intermediate":"Beginner");
+ localStorage.setItem("cyberXP",xp);
+}
+
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function sqlTest(){
+ let v=document.getElementById("sql").value;
+ let suspicious=/(\bOR\b|\bUNION\b|--|;)/i.test(v);
+ document.getElementById("sqlResult").textContent=
+ v.trim()===""?"Enter some text first.":
+ suspicious?"⚠️ Suspicious SQL pattern detected. Use parameterized queries.":
+ "Input received. No obvious SQL pattern detected.";
+ if(suspicious) reward("sql");
+}
+
+function xssTest(){
+ let v=document.getElementById("xss").value;
+ let suspicious=/<\s*script|javascript\s*:/i.test(v);
+ document.getElementById("xssResult").textContent=
+ suspicious?"⚠️ Potential unsafe browser content detected. Never execute untrusted input.":
+ "Input is displayed as plain text. Safe output encoding is important.";
+ if(suspicious) reward("xss");
+}
+
+function idorTest(){
+ let id=document.getElementById("userId").value;
+ let own=id==="101";
+ document.getElementById("idorResult").textContent=
+ own?"✅ Access granted to the simulated account owner.":
+ "🛑 Access denied. The simulated user does not own this profile.";
+ if(!own) reward("idor");
+}
+
+function csrfTest(valid){
+ document.getElementById("csrfResult").textContent=
+ valid?"✅ Request accepted: valid simulated token.":
+ "🛑 Request rejected: missing security token.";
+ if(!valid) reward("csrf");
+}
+
+let completed=[];
+function reward(name){
+ if(!completed.includes(name)){
+  completed.push(name);
+  xp+=100;
+  updateXP();
+ }
+}
+
+function scan(){
+ document.getElementById("scanResult").textContent=
+ "Scanning simulated configuration...\n\n"+
+ "HTTPS: Review required\n"+
+ "Security Headers: Review required\n"+
+ "Content Security Policy: Review required\n"+
+ "Cookie Security: Review required\n\n"+
+ "Scan complete. These are educational checks, not real website findings.";
+}
+
+updateXP();
+</script>
+</body>
+</html>
