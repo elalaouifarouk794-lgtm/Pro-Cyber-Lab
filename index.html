@@ -3,234 +3,341 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pro Cyber Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Arena | Learn Cybersecurity</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#050b18;color:#eaf3ff;font-family:Arial,sans-serif}
-header{padding:22px;background:#09172d;border-bottom:1px solid #087cff}
-header h1{color:#00caff;font-size:27px}
-header p{color:#9db5d5;margin-top:7px}
-.layout{display:flex;min-height:90vh}
-nav{width:210px;background:#081329;padding:20px}
-nav button{display:block;width:100%;padding:14px;margin:7px 0;
-background:#10213d;color:white;border:0;border-radius:8px;
-text-align:left;cursor:pointer}
-nav button:hover{background:#087cff}
-main{flex:1;padding:25px;min-width:0}
-h2{margin-bottom:18px}
-.panel{background:#0d1a31;border:1px solid #183c69;
-padding:20px;border-radius:12px;margin-bottom:18px}
+body{background:#080e1b;color:#e9f0ff;font-family:Arial,sans-serif}
+:root{--blue:#1688ff;--panel:#111d31;--muted:#91a4c2}
+header{height:70px;background:#0d1728;border-bottom:1px solid #243653;
+display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.logo{font-size:23px;font-weight:bold;color:#38aaff}
+header span{color:#fff;font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+aside{width:220px;background:#0b1526;padding:20px;border-right:1px solid #26364e}
+aside button{width:100%;padding:14px;text-align:left;margin:5px 0;
+background:transparent;color:#a9bbd5;border:0;border-radius:8px;cursor:pointer}
+aside button:hover,aside button.active{background:#17345c;color:white}
+main{padding:28px;flex:1;min-width:0}
+.page{display:none}.page.active{display:block}
+h1{font-size:27px;margin-bottom:10px}
+.sub{color:var(--muted);line-height:1.6;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0}
+.stat,.card,.hero{background:var(--panel);border:1px solid #263c5c;
+border-radius:12px;padding:19px}
+.stat strong{display:block;font-size:25px;color:#38aaff;margin-top:8px}
+.hero{background:linear-gradient(110deg,#102d50,#101a30);padding:27px}
+.hero h2{font-size:25px;margin-bottom:10px}
+.section-title{margin:26px 0 15px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#101f3c;padding:18px;border:1px solid #244775;border-radius:12px}
-.card h3{color:#00caff;margin-bottom:10px}
-button.action{background:#087cff;color:white;padding:11px 18px;
-border:0;border-radius:7px;cursor:pointer;margin-top:12px}
-button.action:hover{background:#00a6ff}
-input{width:100%;padding:12px;margin:10px 0;background:#071225;
-border:1px solid #31547e;border-radius:7px;color:white}
-.result{padding:12px;margin-top:12px;background:#071225;border-radius:7px;white-space:pre-wrap}
-.green{color:#35e98a}.red{color:#ff6262}
-.progress{height:12px;background:#243650;border-radius:20px;margin:12px 0}
-.bar{height:100%;width:0;background:#00d5ff;border-radius:20px}
-.small{color:#9bb1d0;font-size:14px;line-height:1.6}
-section{display:none}
-section.active{display:block}
-footer{text-align:center;padding:20px;color:#7890b3}
-@media(max-width:650px){
-.layout{display:block}nav{width:100%;display:grid;grid-template-columns:1fr 1fr}
-main{padding:14px}
+.card{transition:.2s}
+.card:hover{border-color:#1688ff;transform:translateY(-2px)}
+.card h3{margin:12px 0;color:#dcecff}
+.card p{color:var(--muted);font-size:14px;line-height:1.6}
+.tag{display:inline-block;background:#193a60;color:#65b8ff;padding:5px 9px;
+border-radius:5px;font-size:11px}
+.btn{background:var(--blue);color:white;border:0;padding:11px 17px;
+border-radius:7px;margin-top:15px;cursor:pointer}
+.btn:hover{background:#0064cc}
+.progress{height:8px;background:#253750;border-radius:20px;margin:12px 0}
+.fill{height:100%;background:#24d6a0;border-radius:20px;width:0}
+input{background:#0a1424;border:1px solid #334d70;color:white;
+padding:12px;border-radius:7px;width:100%;margin:12px 0}
+.task{background:#0b172a;padding:16px;border-radius:9px;margin:12px 0;
+border:1px solid #263b58}
+.option{display:block;margin:9px 0;padding:12px;background:#182a43;
+border-radius:7px;cursor:pointer}
+.option:hover{background:#234b77}
+#notice{color:#30dda0;margin-top:12px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:13px;text-align:left;border-bottom:1px solid #293b55}
+footer{padding:20px;text-align:center;color:#7287a7}
+@media(max-width:750px){
+.layout{display:block}aside{width:100%;display:grid;grid-template-columns:1fr 1fr}
+main{padding:15px}.stats{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 
 <header>
-<h1>⚡ PRO CYBER LAB</h1>
-<p>Learn • Practice • Protect | Web Security Academy</p>
+<div class="logo">⚡ CYBER ARENA</div>
+<span>👤 Farouk | <b id="headerXP">0 XP</b></span>
 </header>
 
 <div class="layout">
-<nav>
-<button onclick="show('home')">🏠 Dashboard</button>
-<button onclick="show('labs')">🧪 Laboratories</button>
-<button onclick="show('scanner')">🔎 Lab Scanner</button>
-<button onclick="show('learn')">📚 Tutorials</button>
-<button onclick="show('about')">🛡️ About</button>
-</nav>
+<aside>
+<button class="active" onclick="page('dashboard',this)">🏠 Dashboard</button>
+<button onclick="page('paths',this)">🗺️ Learning Paths</button>
+<button onclick="page('courses',this)">📚 Courses</button>
+<button onclick="page('rooms',this)">🧪 Rooms</button>
+<button onclick="page('ctf',this)">🚩 CTF Challenges</button>
+<button onclick="page('ranking',this)">🏆 Leaderboard</button>
+<button onclick="page('profile',this)">👤 My Profile</button>
+</aside>
 
 <main>
 
-<section id="home" class="active">
-<div class="panel">
-<h2>Welcome to Pro Cyber Lab!</h2>
-<p class="small">Learn web security through safe and interactive challenges.</p>
-<h3 style="margin-top:20px">Your Experience: <span id="xp">0</span> XP</h3>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<p class="small" id="level">Level: Beginner</p>
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+<div class="hero">
+<h2>Welcome back, Farouk! 👋</h2>
+<p class="sub">Your cybersecurity journey starts here. Learn, practice and become a security expert.</p>
+<button class="btn" onclick="page('paths')">Explore Learning Paths →</button>
 </div>
-
-<h2>Training Modules</h2>
+<div class="stats">
+<div class="stat">Experience<strong id="xp">0 XP</strong></div>
+<div class="stat">Completed<strong id="done">0</strong></div>
+<div class="stat">Level<strong id="level">1</strong></div>
+<div class="stat">Rank<strong>Rookie</strong></div>
+</div>
+<h2 class="section-title">Your Progress</h2>
+<div class="card">
+<p>Next level progress</p>
+<div class="progress"><div class="fill" id="progress"></div></div>
+<p id="progressText">0 / 500 XP</p>
+</div>
+<h2 class="section-title">Continue Learning</h2>
 <div class="cards">
-<div class="card"><h3>SQL Injection</h3><p>Learn database security.</p></div>
-<div class="card"><h3>XSS</h3><p>Understand browser security.</p></div>
-<div class="card"><h3>IDOR</h3><p>Learn access control.</p></div>
-<div class="card"><h3>CSRF</h3><p>Learn request protection.</p></div>
+<div class="card"><span class="tag">BEGINNER</span><h3>Linux Fundamentals</h3><p>Learn the Linux command line.</p><button class="btn" onclick="openRoom('linux')">Continue →</button></div>
+<div class="card"><span class="tag">BEGINNER</span><h3>Networking Basics</h3><p>Understand IP, DNS and HTTP.</p><button class="btn" onclick="openRoom('network')">Continue →</button></div>
 </div>
 </section>
 
-<section id="labs">
-<h2>🧪 Interactive Laboratories</h2>
-
-<div class="panel">
-<h3>1. SQL Injection Awareness</h3>
-<p class="small">This simulation detects suspicious input patterns. It does not connect to a database.</p>
-<input id="sql" placeholder="Try a test input...">
-<button class="action" onclick="sqlTest()">Run Simulation</button>
-<div class="result" id="sqlResult">Waiting for input...</div>
-</div>
-
-<div class="panel">
-<h3>2. XSS Awareness</h3>
-<p class="small">Check how a browser should treat untrusted text.</p>
-<input id="xss" placeholder="Enter text to inspect">
-<button class="action" onclick="xssTest()">Inspect Input</button>
-<div class="result" id="xssResult">Waiting for input...</div>
-</div>
-
-<div class="panel">
-<h3>3. IDOR Access Control</h3>
-<p class="small">Only the owner should access their own profile.</p>
-<p>Logged-in user ID: 101</p>
-<input id="userId" value="101" placeholder="Profile ID">
-<button class="action" onclick="idorTest()">Check Permission</button>
-<div class="result" id="idorResult">Waiting...</div>
-</div>
-
-<div class="panel">
-<h3>4. CSRF Protection</h3>
-<p class="small">Simulate a request with and without a security token.</p>
-<button class="action" onclick="csrfTest(true)">Valid Token</button>
-<button class="action" onclick="csrfTest(false)">Missing Token</button>
-<div class="result" id="csrfResult">Waiting...</div>
+<!-- PATHS -->
+<section id="paths" class="page">
+<h1>Learning Paths</h1>
+<p class="sub">Choose your cybersecurity journey.</p>
+<div class="cards">
+<div class="card"><span class="tag">BEGINNER</span><h3>🌱 Pre Security</h3><p>Computer basics, networking, Linux and web fundamentals.</p><p>6 modules • Beginner</p><button class="btn" onclick="openRoom('network')">Start Path</button></div>
+<div class="card"><span class="tag">INTERMEDIATE</span><h3>🌐 Web Fundamentals</h3><p>HTTP, HTML, authentication and web security.</p><p>8 modules • Intermediate</p><button class="btn" onclick="openRoom('web')">Start Path</button></div>
+<div class="card"><span class="tag">INTERMEDIATE</span><h3>🔵 Defensive Security</h3><p>Security monitoring, logs and threat awareness.</p><p>5 modules • Intermediate</p><button class="btn" onclick="openRoom('defense')">Start Path</button></div>
+<div class="card"><span class="tag">ADVANCED</span><h3>🔴 Ethical Hacking</h3><p>Learn authorized testing in isolated labs.</p><p>8 modules • Advanced</p><button class="btn" onclick="openRoom('ethical')">Explore</button></div>
 </div>
 </section>
 
-<section id="scanner">
-<h2>🔎 Local Lab Scanner</h2>
-<div class="panel">
-<p class="small">This scanner checks a simulated website configuration. It does not send requests to external websites.</p>
-<button class="action" onclick="scan()">Start Security Scan</button>
-<div class="result" id="scanResult">Scanner ready...</div>
+<!-- COURSES -->
+<section id="courses" class="page">
+<h1>Cybersecurity Courses</h1>
+<p class="sub">Learn step by step with interactive lessons.</p>
+<input id="search" placeholder="Search courses..." oninput="filterCourses()">
+<div class="cards" id="courseList">
+<div class="card"><span class="tag">NETWORKING</span><h3>Networking Fundamentals</h3><p>IP addresses, ports, DNS, TCP and UDP.</p><button class="btn" onclick="openRoom('network')">Open Course</button></div>
+<div class="card"><span class="tag">LINUX</span><h3>Linux Fundamentals</h3><p>Terminal, files, permissions and processes.</p><button class="btn" onclick="openRoom('linux')">Open Course</button></div>
+<div class="card"><span class="tag">WEB</span><h3>Web Fundamentals</h3><p>HTTP, HTML, cookies and sessions.</p><button class="btn" onclick="openRoom('web')">Open Course</button></div>
+<div class="card"><span class="tag">SECURITY</span><h3>Defensive Security</h3><p>Logs, monitoring and security basics.</p><button class="btn" onclick="openRoom('defense')">Open Course</button></div>
+<div class="card"><span class="tag">ETHICAL HACKING</span><h3>Ethical Hacking Basics</h3><p>Rules, scope and safe testing.</p><button class="btn" onclick="openRoom('ethical')">Open Course</button></div>
 </div>
 </section>
 
-<section id="learn">
-<h2>📚 Security Tutorials</h2>
-<div class="panel">
-<h3>SQL Injection</h3>
-<p class="small">A vulnerability caused by unsafe handling of database queries. Use parameterized queries to prevent it.</p>
-</div>
-<div class="panel">
-<h3>Cross-Site Scripting (XSS)</h3>
-<p class="small">Occurs when untrusted content is executed as browser code. Encode output and avoid unsafe HTML insertion.</p>
-</div>
-<div class="panel">
-<h3>IDOR</h3>
-<p class="small">Insecure Direct Object Reference happens when an application fails to check whether a user has permission to access an object.</p>
-</div>
-<div class="panel">
-<h3>CSRF</h3>
-<p class="small">Cross-Site Request Forgery tricks a browser into sending an unwanted request. Use CSRF tokens and appropriate cookie settings.</p>
+<!-- ROOMS -->
+<section id="rooms" class="page">
+<h1>Training Rooms</h1>
+<p class="sub">Select a room and complete its tasks.</p>
+<div class="cards">
+<div class="card"><h3>🐧 Linux Room</h3><p>Learn basic Linux commands.</p><button class="btn" onclick="openRoom('linux')">Enter Room</button></div>
+<div class="card"><h3>🌐 Network Room</h3><p>Learn networking concepts.</p><button class="btn" onclick="openRoom('network')">Enter Room</button></div>
+<div class="card"><h3>🔐 Web Security Room</h3><p>Learn web security principles.</p><button class="btn" onclick="openRoom('web')">Enter Room</button></div>
+<div class="card"><h3>🛡️ Defense Room</h3><p>Learn security monitoring.</p><button class="btn" onclick="openRoom('defense')">Enter Room</button></div>
+<div class="card"><h3>⚖️ Ethical Hacking Room</h3><p>Learn legal testing rules.</p><button class="btn" onclick="openRoom('ethical')">Enter Room</button></div>
 </div>
 </section>
 
-<section id="about">
-<h2>🛡️ About Pro Cyber Lab</h2>
-<div class="panel">
-<h3>Learn. Hack. Protect.</h3>
-<p class="small">An educational cybersecurity platform for beginners.</p>
-<p class="small">All challenges are simulated locally. Practice only on systems you own or have permission to test.</p>
-<p style="margin-top:15px;color:#00caff">Created by Farouk</p>
+<!-- ROOM DETAIL -->
+<section id="lesson" class="page">
+<button class="btn" onclick="page('rooms')">← Back to Rooms</button>
+<h1 id="lessonTitle" style="margin-top:20px">Room</h1>
+<p class="sub" id="lessonDesc"></p>
+<div class="task">
+<h3 id="question"></h3>
+<p id="explanation" class="sub"></p>
+<div id="answers"></div>
+<div id="notice"></div>
+</div>
+</section>
+
+<!-- CTF -->
+<section id="ctf" class="page">
+<h1>🚩 CTF Challenges</h1>
+<p class="sub">Solve educational challenges in this local simulation.</p>
+<div class="task">
+<span class="tag">EASY • 100 XP</span>
+<h3>Challenge 01: HTTP Basics</h3>
+<p class="sub">Which HTTP method is commonly used to retrieve a resource?</p>
+<input id="ctfAnswer" placeholder="Enter your answer">
+<button class="btn" onclick="ctf()">Submit Flag</button>
+<div id="ctfResult"></div>
+</div>
+<div class="task">
+<span class="tag">EASY • 100 XP</span>
+<h3>Challenge 02: Linux</h3>
+<p class="sub">Which command displays your current directory?</p>
+<input id="ctfAnswer2" placeholder="Enter your answer">
+<button class="btn" onclick="ctf2()">Submit Answer</button>
+<div id="ctfResult2"></div>
+</div>
+</section>
+
+<!-- RANKING -->
+<section id="ranking" class="page">
+<h1>🏆 Leaderboard</h1>
+<p class="sub">Local training leaderboard.</p>
+<div class="card">
+<table>
+<tr><th>Rank</th><th>Player</th><th>XP</th></tr>
+<tr><td>1</td><td>👑 Farouk</td><td id="rankXP">0</td></tr>
+<tr><td>2</td><td>CyberLearner</td><td>450</td></tr>
+<tr><td>3</td><td>NetworkPro</td><td>300</td></tr>
+</table>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+<h1>My Profile</h1>
+<div class="card">
+<h2>👤 Farouk</h2>
+<p class="sub">Cyber Arena Learner</p>
+<p>Total XP: <b id="profileXP">0</b></p>
+<p>Completed Challenges: <b id="profileDone">0</b></p>
+<button class="btn" onclick="resetProgress()">Reset Progress</button>
 </div>
 </section>
 
 </main>
 </div>
-
-<footer>PRO CYBER LAB © 2026 | Ethical Hacking Education</footer>
+<footer>CYBER ARENA © 2026 | Learn • Practice • Protect</footer>
 
 <script>
-let xp = Number(localStorage.getItem("cyberXP")) || 0;
+let xp=Number(localStorage.getItem("arenaXP"))||0;
+let completed=JSON.parse(localStorage.getItem("arenaDone")||"[]");
+let current="";
 
-function updateXP(){
- document.getElementById("xp").textContent=xp;
- document.getElementById("bar").style.width=(xp%1000)/10+"%";
- document.getElementById("level").textContent=
- "Level: "+(xp>=1000?"Expert":xp>=300?"Intermediate":"Beginner");
- localStorage.setItem("cyberXP",xp);
+const lessons={
+linux:{
+title:"Linux Fundamentals",
+desc:"Learn the basics of the Linux operating system.",
+q:"Which command displays files in the current directory?",
+a:["ls","pwd","mkdir","cd"],correct:0,
+ex:"The ls command lists files and directories."
+},
+network:{
+title:"Networking Fundamentals",
+desc:"Understand how computers communicate.",
+q:"What does DNS do?",
+a:["Encrypt files","Translate domain names into IP addresses","Delete network logs","Manage passwords"],correct:1,
+ex:"DNS translates human-readable domain names into IP addresses."
+},
+web:{
+title:"Web Fundamentals",
+desc:"Understand how websites communicate.",
+q:"What does HTTPS add to HTTP?",
+a:["Encryption and authentication through TLS","A faster keyboard","A new IP address","More storage"],correct:0,
+ex:"HTTPS protects communication using TLS."
+},
+defense:{
+title:"Defensive Security",
+desc:"Learn basic security monitoring.",
+q:"What is the purpose of a security log?",
+a:["Decorate a website","Record events for monitoring and investigation","Increase screen brightness","Create passwords"],correct:1,
+ex:"Logs record system events and help security teams investigate activity."
+},
+ethical:{
+title:"Ethical Hacking Basics",
+desc:"Learn professional security testing rules.",
+q:"Before testing a website, what should you have?",
+a:["A random target","Written authorization and defined scope","A public IP only","No permission"],correct:1,
+ex:"Always get explicit permission and respect the agreed testing scope."
+}
+};
+
+function update(){
+document.getElementById("xp").textContent=xp+" XP";
+document.getElementById("headerXP").textContent=xp+" XP";
+document.getElementById("done").textContent=completed.length;
+document.getElementById("profileXP").textContent=xp;
+document.getElementById("profileDone").textContent=completed.length;
+document.getElementById("rankXP").textContent=xp;
+document.getElementById("level").textContent=Math.floor(xp/500)+1;
+document.getElementById("progress").style.width=(xp%500)/5+"%";
+document.getElementById("progressText").textContent=(xp%500)+" / 500 XP";
+localStorage.setItem("arenaXP",xp);
+localStorage.setItem("arenaDone",JSON.stringify(completed));
 }
 
-function show(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+function page(id,button){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("aside button").forEach(x=>x.classList.remove("active"));
+if(button)button.classList.add("active");
 }
 
-function sqlTest(){
- let v=document.getElementById("sql").value;
- let suspicious=/(\bOR\b|\bUNION\b|--|;)/i.test(v);
- document.getElementById("sqlResult").textContent=
- v.trim()===""?"Enter some text first.":
- suspicious?"⚠️ Suspicious SQL pattern detected. Use parameterized queries.":
- "Input received. No obvious SQL pattern detected.";
- if(suspicious) reward("sql");
+function openRoom(id){
+current=id;
+let l=lessons[id];
+page("lesson");
+document.getElementById("lessonTitle").textContent=l.title;
+document.getElementById("lessonDesc").textContent=l.desc;
+document.getElementById("question").textContent=l.q;
+document.getElementById("explanation").textContent="Select the correct answer:";
+document.getElementById("notice").textContent="";
+document.getElementById("answers").innerHTML="";
+l.a.forEach((answer,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.style.width="100%";
+b.style.color="white";
+b.style.border="0";
+b.textContent=answer;
+b.onclick=()=>check(i);
+document.getElementById("answers").appendChild(b);
+});
 }
 
-function xssTest(){
- let v=document.getElementById("xss").value;
- let suspicious=/<\s*script|javascript\s*:/i.test(v);
- document.getElementById("xssResult").textContent=
- suspicious?"⚠️ Potential unsafe browser content detected. Never execute untrusted input.":
- "Input is displayed as plain text. Safe output encoding is important.";
- if(suspicious) reward("xss");
+function check(i){
+let l=lessons[current];
+let key="room_"+current;
+if(i===l.correct){
+if(!completed.includes(key)){
+completed.push(key);
+xp+=100;
+update();
+}
+document.getElementById("notice").textContent="✅ Correct! +100 XP. "+l.ex;
+}else{
+document.getElementById("notice").textContent="❌ Not quite. Try again!";
+}
 }
 
-function idorTest(){
- let id=document.getElementById("userId").value;
- let own=id==="101";
- document.getElementById("idorResult").textContent=
- own?"✅ Access granted to the simulated account owner.":
- "🛑 Access denied. The simulated user does not own this profile.";
- if(!own) reward("idor");
+function ctf(){
+let v=document.getElementById("ctfAnswer").value.trim().toUpperCase();
+if(v==="GET"){
+if(!completed.includes("ctf1")){completed.push("ctf1");xp+=100;update()}
+document.getElementById("ctfResult").textContent="✅ Correct! +100 XP";
+}else document.getElementById("ctfResult").textContent="❌ Try again!";
 }
 
-function csrfTest(valid){
- document.getElementById("csrfResult").textContent=
- valid?"✅ Request accepted: valid simulated token.":
- "🛑 Request rejected: missing security token.";
- if(!valid) reward("csrf");
+function ctf2(){
+let v=document.getElementById("ctfAnswer2").value.trim().toLowerCase();
+if(v==="pwd"){
+if(!completed.includes("ctf2")){completed.push("ctf2");xp+=100;update()}
+document.getElementById("ctfResult2").textContent="✅ Correct! +100 XP";
+}else document.getElementById("ctfResult2").textContent="❌ Try again!";
 }
 
-let completed=[];
-function reward(name){
- if(!completed.includes(name)){
-  completed.push(name);
-  xp+=100;
-  updateXP();
- }
+function filterCourses(){
+let v=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#courseList .card").forEach(c=>{
+c.style.display=c.textContent.toLowerCase().includes(v)?"block":"none";
+});
 }
 
-function scan(){
- document.getElementById("scanResult").textContent=
- "Scanning simulated configuration...\n\n"+
- "HTTPS: Review required\n"+
- "Security Headers: Review required\n"+
- "Content Security Policy: Review required\n"+
- "Cookie Security: Review required\n\n"+
- "Scan complete. These are educational checks, not real website findings.";
+function resetProgress(){
+if(confirm("Reset all your learning progress?")){
+xp=0;completed=[];update();
 }
-
-updateXP();
+}
+update();
 </script>
 </body>
 </html>
