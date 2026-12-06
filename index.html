@@ -294,7 +294,11 @@ h1{color:#20d6a0}
 </head>
 <body>
 
-<header>
+<
+<button id="googleLogin">🔐 Sign in with Google</button>
+<span id="userStatus">Not signed in</span>
+<button id="logout" hidden>Sign out</button>
+header>
   <div class="logo">CYBER ARENA</div>
 </header>
 
@@ -319,7 +323,66 @@ h1{color:#20d6a0}
   </section>
 </main>
 
-</body>
+</b
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQyaXJ2rKGVE3FZX27PhyanujJ2pDJXqE",
+  authDomain: "cyber-arena-79714.firebaseapp.com",
+  projectId: "cyber-arena-79714",
+  storageBucket: "cyber-arena-79714.firebasestorage.app",
+  messagingSenderId: "232947667480",
+  appId: "1:232947667480:web:8c7dfa8fa7e41f40eaa96d",
+  measurementId: "G-L26EKCBY5W"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const login = document.getElementById("googleLogin");
+const logout = document.getElementById("logout");
+const status = document.getElementById("userStatus");
+
+login.addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
+});
+
+logout.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    status.textContent = "Logout error";
+  }
+});
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    status.textContent = "Welcome, " + user.displayName;
+    login.hidden = true;
+    logout.hidden = false;
+  } else {
+    status.textContent = "Not signed in";
+    login.hidden = false;
+    logout.hidden = true;
+  }
+});
+</script>
+ody>
 </html>
 div class="panel">
 <h2>⚡ Quick Lab Scanner</h2>
