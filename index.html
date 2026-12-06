@@ -3,377 +3,282 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>CYBER ARENA | Cybersecurity Training</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Arena | Learn Cybersecurity</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg:#0b1020; --panel:#141d30; --panel2:#19263b;
+  --line:#283750; --text:#edf3fc; --muted:#9baac0;
+  --green:#20d6a0; --blue:#5c9dff;
 }
-
-body {
-  background: #080d18;
-  color: #e8edf5;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  background: #101827;
-  border-bottom: 1px solid #263449;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.logo {
-  color: #20d6a0;
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.account {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 7px;
-  padding: 11px 16px;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-#googleLogin {
-  background: #20d6a0;
-  color: #07120f;
-}
-
-#logout {
-  background: #263449;
-  color: white;
-}
-
-button:hover {
-  opacity: 0.85;
-  transform: translateY(-1px);
-}
-
-#userStatus {
-  color: #20d6a0;
-  font-size: 13px;
-}
-
-main {
-  max-width: 1200px;
-  margin: 35px auto;
-  padding: 0 20px;
-}
-
-.welcome {
-  margin-bottom: 28px;
-}
-
-.welcome h1 {
-  font-size: 32px;
-  color: #20d6a0;
-  margin-bottom: 10px;
-}
-
-.welcome p {
-  color: #9ba9bd;
-  line-height: 1.6;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  margin-bottom: 25px;
-}
-
-.stat {
-  background: #101827;
-  border: 1px solid #263449;
-  padding: 20px;
-  border-radius: 12px;
-}
-
-.stat h3 {
-  color: #20d6a0;
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-
-.stat p {
-  color: #9ba9bd;
-  font-size: 13px;
-}
-
-.panel {
-  background: #101827;
-  border: 1px solid #263449;
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 25px;
-}
-
-.panel h2 {
-  color: #20d6a0;
-  margin-bottom: 15px;
-}
-
-.terminal {
-  display: none;
-}
-
-.terminal iframe {
-  width: 100%;
-  height: 550px;
-  border: 1px solid #263449;
-  border-radius: 8px;
-  background: #000;
-}
-
-.terminal-note {
-  color: #9ba9bd;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-top: 12px;
-}
-
-.login-message {
-  color: #aab6c8;
-  line-height: 1.7;
-}
-
-#loginError {
-  color: #ff8585;
-  margin-top: 12px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #718096;
-  border-top: 1px solid #263449;
-  margin-top: 40px;
-  font-size: 13px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media(max-width: 600px) {
-  .welcome h1 {
-    font-size: 25px;
-  }
-
-  .terminal iframe {
-    height: 420px;
-  }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,Arial,sans-serif}
+button{cursor:pointer;font:inherit}
+.topbar{height:68px;background:#10182a;border-bottom:1px solid var(--line);
+display:flex;align-items:center;justify-content:space-between;
+padding:0 5%;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;color:var(--green)}
+.logo span{color:white}
+.userbar{display:flex;align-items:center;gap:12px}
+.btn{border:0;border-radius:7px;padding:11px 16px;font-weight:700}
+.primary{background:var(--green);color:#07150f}
+.secondary{background:#263751;color:white}
+.sidebar{position:fixed;top:68px;bottom:0;left:0;width:225px;
+background:#10182a;border-right:1px solid var(--line);padding:20px 12px}
+.navlabel{font-size:11px;color:#71829d;margin:18px 12px 8px;
+letter-spacing:1.5px}
+.navbtn{display:flex;width:100%;padding:13px 12px;margin:3px 0;
+border:0;border-radius:7px;background:transparent;color:#aebbd0;
+text-align:left;gap:12px}
+.navbtn:hover,.navbtn.active{background:#1c2b40;color:var(--green)}
+main{margin-left:225px;padding:32px;max-width:1500px}
+.page{display:none}.page.active{display:block}
+h1{font-size:29px;margin:0 0 9px}
+h2{font-size:20px;margin:0 0 16px}
+.muted{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:20px;margin-bottom:16px}
+.stat strong{display:block;font-size:28px;color:var(--green);margin:8px 0}
+.tag{display:inline-block;border-radius:20px;padding:5px 9px;
+font-size:11px;background:#20344a;color:#8bc2ff}
+.progress{height:7px;background:#283750;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--green);width:0}
+.room{display:flex;flex-direction:column;gap:10px}
+.room .btn{align-self:flex-start}
+input{background:#0b1425;border:1px solid var(--line);color:white;
+padding:12px;border-radius:7px;width:100%;margin:8px 0}
+.challenge{max-width:650px}
+#message{margin-top:12px;color:var(--green)}
+footer{color:#71829d;text-align:center;padding:35px}
+.mobile{display:none}
+@media(max-width:760px){
+ .sidebar{width:65px;padding:12px 5px}
+ .navbtn{font-size:0;justify-content:center}
+ .navlabel{display:none}
+ main{margin-left:65px;padding:18px 12px}
+ .topbar{padding:0 12px}
+ .logo{font-size:17px}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">CYBER ARENA</div>
-
-  <div class="account">
-    <span id="userStatus">Not signed in</span>
-
-    <button id="googleLogin">
-      🔐 Sign in with Google
-    </button>
-
-    <button id="logout" hidden>
-      Sign out
-    </button>
-  </div>
+<header class="topbar">
+ <div class="logo">CYBER<span>ARENA</span></div>
+ <div class="userbar">
+  <span id="userStatus" class="muted">Guest</span>
+  <button class="btn primary" id="loginBtn">Sign in with Google</button>
+  <button class="btn secondary" id="logoutBtn" hidden>Sign out</button>
+ </div>
 </header>
+
+<aside class="sidebar">
+ <div class="navlabel">LEARN</div>
+ <button class="navbtn active" data-page="dashboard">⌂ Dashboard</button>
+ <button class="navbtn" data-page="paths">▤ Learning Paths</button>
+ <button class="navbtn" data-page="rooms">▣ Rooms</button>
+ <button class="navbtn" data-page="ctf">⚑ CTF Challenges</button>
+ <div class="navlabel">COMMUNITY</div>
+ <button class="navbtn" data-page="leaderboard">♛ Leaderboard</button>
+ <button class="navbtn" data-page="profile">♙ My Profile</button>
+ <div class="navlabel">LAB</div>
+ <button class="navbtn" data-page="terminal">⌘ Kali Lab</button>
+</aside>
 
 <main>
 
-  <section class="welcome">
-    <h1>Cybersecurity Training Lab</h1>
-    <p>
-      Learn Linux, explore cybersecurity concepts
-      and practice in your own isolated training environment.
-    </p>
-  </section>
+<section class="page active" id="dashboard">
+ <h1>Welcome to Cyber Arena</h1>
+ <p class="muted">Your cybersecurity learning journey starts here.</p>
+ <div class="grid" style="margin-top:25px">
+  <div class="card stat">Your XP<strong id="xp">0 XP</strong><span class="muted">Earn points by completing rooms</span></div>
+  <div class="card stat">Your Level<strong id="level">1</strong><span class="muted">Keep learning to level up</span></div>
+  <div class="card stat">Completed Rooms<strong id="completed">0</strong><span class="muted">Training progress</span></div>
+ </div>
+ <div class="card">
+  <h2>Continue Learning</h2>
+  <p class="muted">Start with Linux Fundamentals and learn essential terminal commands.</p>
+  <button class="btn primary" data-go="rooms">Explore Rooms →</button>
+ </div>
+ <div class="card">
+  <h2>Your Progress</h2>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p class="muted" id="progressText">0% completed</p>
+ </div>
+</section>
 
-  <section class="stats">
-    <div class="stat">
-      <h3>01</h3>
-      <p>Training Lab</p>
-    </div>
+<section class="page" id="paths">
+ <h1>Learning Paths</h1>
+ <p class="muted">Follow structured cybersecurity courses.</p>
+ <div class="grid" style="margin-top:22px">
+  <div class="card"><span class="tag">BEGINNER</span><h2>Pre Security</h2><p class="muted">Learn computers, networking and web basics.</p><button class="btn primary" data-go="rooms">Explore</button></div>
+  <div class="card"><span class="tag">BEGINNER</span><h2>Cyber Security 101</h2><p class="muted">Understand security concepts and defensive practices.</p><button class="btn primary" data-go="rooms">Explore</button></div>
+  <div class="card"><span class="tag">LINUX</span><h2>Linux Fundamentals</h2><p class="muted">Learn the command line and Linux filesystem.</p><button class="btn primary" data-go="rooms">Explore</button></div>
+ </div>
+</section>
 
-    <div class="stat">
-      <h3>Linux</h3>
-      <p>Learning Environment</p>
-    </div>
+<section class="page" id="rooms">
+ <h1>Training Rooms</h1>
+ <p class="muted">Choose a room and complete its learning task.</p>
+ <div class="grid" style="margin-top:22px">
+  <div class="card room"><span class="tag">EASY · 100 XP</span><h2>Linux Basics</h2><p class="muted">Learn basic Linux commands and concepts.</p><button class="btn primary" data-room="linux">Start Room</button></div>
+  <div class="card room"><span class="tag">EASY · 100 XP</span><h2>Networking Basics</h2><p class="muted">Learn IP addresses and network terminology.</p><button class="btn primary" data-room="network">Start Room</button></div>
+  <div class="card room"><span class="tag">EASY · 100 XP</span><h2>Web Fundamentals</h2><p class="muted">Understand HTTP and how websites work.</p><button class="btn primary" data-room="web">Start Room</button></div>
+ </div>
+</section>
 
-    <div class="stat">
-      <h3>CTF</h3>
-      <p>Practice Challenges</p>
-    </div>
-  </section>
+<section class="page" id="ctf">
+ <h1>CTF Challenges</h1>
+ <p class="muted">Practice with educational questions in a safe environment.</p>
+ <div class="card challenge">
+  <span class="tag">BEGINNER · 50 XP</span>
+  <h2>Challenge 01: Linux</h2>
+  <p class="muted">Which command displays the current working directory?</p>
+  <input id="answer" placeholder="Type your answer">
+  <button class="btn primary" id="checkAnswer">Submit Answer</button>
+  <p id="message"></p>
+ </div>
+</section>
 
-  <section class="panel">
-    <h2>👤 Your Account</h2>
-    <p id="accountInfo" class="login-message">
-      Sign in with Google to access your training dashboard.
-    </p>
-    <p id="loginError"></p>
-  </section>
+<section class="page" id="leaderboard">
+ <h1>Leaderboard</h1>
+ <div class="card"><h2>Your Local Score</h2><p id="leaderScore" class="muted">Guest · 0 XP</p><p class="muted">A global leaderboard will require a secured database.</p></div>
+</section>
 
-  <section class="panel">
-    <h2>💻 Kali Linux Terminal</h2>
+<section class="page" id="profile">
+ <h1>My Profile</h1>
+ <div class="card">
+  <h2 id="profileName">Guest User</h2>
+  <p class="muted" id="profileEmail">Sign in with Google to see your account.</p>
+  <p class="muted" id="profileXP">XP: 0</p>
+ </div>
+</section>
 
-    <p id="terminalMessage" class="login-message">
-      Sign in with Google to display your local training terminal.
-    </p>
+<section class="page" id="terminal">
+ <h1>Kali Linux Lab</h1>
+ <div class="card">
+  <h2>Local Training Environment</h2>
+  <p class="muted">Your Kali container runs separately on your computer. This GitHub Pages website cannot directly host a real terminal. We will connect it through a secured lab server before enabling remote access.</p>
+  <span class="tag">LAB SERVER CONNECTION NOT CONFIGURED</span>
+ </div>
+</section>
 
-    <div id="terminalArea" class="terminal">
-      <iframe
-        src="http://127.0.0.1:7681"
-        title="Local Kali Linux Terminal">
-      </iframe>
-
-      <p class="terminal-note">
-        This is a local training environment.
-        It is available only when the Kali container
-        is running on this computer.
-      </p>
-    </div>
-  </section>
+<section class="page" id="roomTask">
+ <h1 id="taskTitle">Training Room</h1>
+ <div class="card challenge">
+  <p id="taskDescription" class="muted"></p>
+  <h2 id="taskQuestion"></h2>
+  <input id="taskAnswer" placeholder="Your answer">
+  <button class="btn primary" id="submitTask">Check Answer</button>
+  <p id="taskMessage"></p>
+  <button class="btn secondary" data-go="rooms">Back to Rooms</button>
+ </div>
+</section>
 
 </main>
 
-<footer>
-  CYBER ARENA © 2026 | Educational Cybersecurity Lab
-</footer>
+<footer>CYBER ARENA · Learn. Practice. Defend.</footer>
 
 <script type="module">
-
-import { initializeApp } from
+import {initializeApp} from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  onAuthStateChanged,
-  signOut
-} from
+import {getAuth,GoogleAuthProvider,signInWithPopup,
+onAuthStateChanged,signOut} from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDQyaXJ2rKGVE3FZX27PhyanujJ2pDJXqE",
-  authDomain: "cyber-arena-79714.firebaseapp.com",
-  projectId: "cyber-arena-79714",
-  storageBucket: "cyber-arena-79714.firebasestorage.app",
-  messagingSenderId: "232947667480",
-  appId: "1:232947667480:web:8c7dfa8fa7e41f40eaa96d",
-  measurementId: "G-L26EKCBY5W"
+const firebaseConfig={
+ apiKey:"AIzaSyDQyaXJ2rKGVE3FZX27PhyanujJ2pDJXqE",
+ authDomain:"cyber-arena-79714.firebaseapp.com",
+ projectId:"cyber-arena-79714",
+ storageBucket:"cyber-arena-79714.firebasestorage.app",
+ messagingSenderId:"232947667480",
+ appId:"1:232947667480:web:8c7dfa8fa7e41f40eaa96d"
 };
 
-// INITIALIZE FIREBASE
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let xp=Number(localStorage.getItem("ca_xp")||0);
+let completed=JSON.parse(localStorage.getItem("ca_completed")||"[]");
 
-// HTML ELEMENTS
+function updateStats(){
+ $("xp").textContent=xp+" XP";
+ $("level").textContent=Math.floor(xp/200)+1;
+ $("completed").textContent=completed.length;
+ $("progressBar").style.width=Math.min(100,completed.length/3*100)+"%";
+ $("progressText").textContent=Math.min(100,Math.round(completed.length/3*100))+"% completed";
+ $("leaderScore").textContent=(currentUser?.displayName||"Guest")+" · "+xp+" XP";
+ $("profileXP").textContent="XP: "+xp;
+}
+function addXP(points,id){
+ if(completed.includes(id))return false;
+ completed.push(id);xp+=points;
+ localStorage.setItem("ca_xp",xp);
+ localStorage.setItem("ca_completed",JSON.stringify(completed));
+ updateStats();return true;
+}
 
-const loginBtn = document.getElementById("googleLogin");
-const logoutBtn = document.getElementById("logout");
-const userStatus = document.getElementById("userStatus");
-const accountInfo = document.getElementById("accountInfo");
-const terminalArea = document.getElementById("terminalArea");
-const terminalMessage = document.getElementById("terminalMessage");
-const loginError = document.getElementById("loginError");
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=$(name);if(page)page.classList.add("active");
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
 
-// GOOGLE LOGIN
+$("loginBtn").addEventListener("click",async()=>{
+ $("userStatus").textContent="Connecting...";
+ try{await signInWithPopup(auth,provider);}
+ catch(e){$("userStatus").textContent="Login failed: "+e.code;console.error(e);}
+});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
 
-loginBtn.addEventListener("click", async () => {
-  loginError.textContent = "";
-
-  try {
-    await signInWithPopup(auth, provider);
-  } catch (error) {
-    loginError.textContent =
-      "Login failed: " + error.code;
-  }
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ $("loginBtn").hidden=!!user;
+ $("logoutBtn").hidden=!user;
+ $("userStatus").textContent=user?(user.displayName||user.email):"Guest";
+ $("profileName").textContent=user?(user.displayName||"User"):"Guest User";
+ $("profileEmail").textContent=user?user.email:"Sign in with Google to see your account.";
+ updateStats();
 });
 
-// LOGOUT
-
-logoutBtn.addEventListener("click", async () => {
-  loginError.textContent = "";
-
-  try {
-    await signOut(auth);
-  } catch (error) {
-    loginError.textContent =
-      "Logout failed: " + error.code;
-  }
+const rooms={
+ linux:{title:"Linux Basics",description:"Linux is an operating system. Learn a fundamental command.",question:"Which command shows the current directory?",answer:"pwd"},
+ network:{title:"Networking Basics",description:"An IP address identifies a device on a network.",question:"What does IP stand for?",answer:"internet protocol"},
+ web:{title:"Web Fundamentals",description:"HTTP is a protocol used for communication on the web.",question:"Which protocol is commonly used to load secure websites?",answer:"https"}
+};
+let activeRoom=null;
+document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>{
+ activeRoom=b.dataset.room;const r=rooms[activeRoom];
+ $("taskTitle").textContent=r.title;
+ $("taskDescription").textContent=r.description;
+ $("taskQuestion").textContent=r.question;
+ $("taskAnswer").value="";
+ $("taskMessage").textContent="";
+ showPage("roomTask");
+}));
+$("submitTask").addEventListener("click",()=>{
+ if(!activeRoom)return;
+ const correct=$("taskAnswer").value.trim().toLowerCase()===rooms[activeRoom].answer;
+ if(!correct){$("taskMessage").textContent="Not quite. Try again!";return;}
+ const earned=addXP(100,activeRoom);
+ $("taskMessage").textContent=earned?"Correct! You earned 100 XP.":"Correct! This room was already completed.";
 });
-
-// CHECK USER SESSION
-
-onAuthStateChanged(auth, (user) => {
-
-  if (user) {
-
-    userStatus.textContent =
-      "● " + (user.displayName || user.email);
-
-    accountInfo.textContent =
-      "Welcome, " + (user.displayName || "User") +
-      " | " + user.email;
-
-    loginBtn.hidden = true;
-    logoutBtn.hidden = false;
-
-    terminalArea.style.display = "block";
-    terminalMessage.hidden = true;
-
-  } else {
-
-    userStatus.textContent = "Not signed in";
-
-    accountInfo.textContent =
-      "Sign in with Google to access your training dashboard.";
-
-    loginBtn.hidden = false;
-    logoutBtn.hidden = true;
-
-    terminalArea.style.display = "none";
-    terminalMessage.hidden = false;
-  }
-
+$("checkAnswer").addEventListener("click",()=>{
+ const answer=$("answer").value.trim().toLowerCase();
+ $("message").textContent=answer==="pwd"?"Correct! You earned 50 XP.":"Try again!";
+ if(answer==="pwd"){
+  if(addXP(50,"ctf01"))$("message").textContent="Correct! +50 XP";
+  else $("message").textContent="Already completed!";
+ }
 });
-
+updateStats();
 </script>
-
 </body>
 </html>
