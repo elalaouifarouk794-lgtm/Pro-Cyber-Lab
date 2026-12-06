@@ -1,579 +1,279 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CYBER ARENA ULTIMATE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#080d18;--panel:#101a2b;--panel2:#14243a;--line:#273c59;
---text:#edf5ff;--muted:#91a5c0;--blue:#38bdf8;--green:#35e6a1;
---purple:#a78bfa;--red:#fb7185;--gold:#facc15
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#0b1322;border-right:1px solid var(--line);padding:18px 13px;overflow:auto;z-index:5}
-.logo{font-size:21px;font-weight:900;padding:12px 8px 25px;letter-spacing:1px}
-.logo span{color:var(--blue)}
-.navlabel{font-size:10px;color:#657b98;letter-spacing:2px;font-weight:bold;margin:18px 10px 7px}
-.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:none;color:#aebed3;text-align:left;margin:3px 0}
-.nav button:hover,.nav button.active{background:#172a44;color:white}
-.nav button.active{border-left:3px solid var(--blue)}
-.main{margin-left:245px;min-height:100vh}
-.topbar{height:68px;background:#0b1322;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:4}
-.topright{display:flex;align-items:center;gap:12px}
-.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#263b59;display:inline-grid;place-items:center}
-.content{padding:27px;max-width:1500px;margin:auto}
-.page{display:none}.page.active{display:block}
-h1{font-size:29px;margin:0 0 8px}h2{font-size:19px;margin:8px 0 13px}h3{margin:8px 0}
-.sub,.muted{color:var(--muted)}.sub{margin:0 0 23px}.muted{font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px;min-width:0}
-.stat{font-size:28px;font-weight:900;margin:10px 0}
-.blue{color:var(--blue)}.green{color:var(--green)}.purple{color:var(--purple)}.gold{color:var(--gold)}
-.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:#06111e;font-weight:800}
-.btn:hover{filter:brightness(1.12)}
-.btn.secondary{background:#203651;color:#eaf5ff;border:1px solid #38516f}
-.btn.greenbtn{background:var(--green)}
-.btn.probtn{background:linear-gradient(100deg,#a78bfa,#38bdf8);color:#08101d}
-.btn.danger{background:#532638;color:#ffe0e7}
-.btn.small{padding:7px 10px;font-size:12px}
-input,textarea,select{width:100%;padding:12px;background:#091322;border:1px solid #344b68;border-radius:9px;color:white;margin:7px 0 13px}
-textarea{min-height:90px;resize:vertical}
-label{font-size:13px;color:#b5c6dc}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.tag,.badge{display:inline-block;border:1px solid #38516d;padding:4px 9px;border-radius:20px;color:#b8dfff;font-size:11px}
-.progress{height:8px;background:#26364d;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green))}
-.room,.feature{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0}
-.room h3{margin-top:0}
-.terminal{background:#02070c;color:#75f2a6;border:1px solid #28523d;border-radius:12px;padding:15px;font-family:Consolas,monospace}
-.terminal input{background:#07120d;color:#75f2a6;border-color:#28523d;font-family:monospace}
-.output{white-space:pre-wrap;line-height:1.65;min-height:150px;overflow-wrap:anywhere}
-.price{font-size:36px;font-weight:900;margin:13px 0}
-.list{line-height:2;color:#c1cee0;padding-left:20px}
-.profilepic{width:88px;height:88px;border-radius:50%;object-fit:cover;background:#263b59}
-.toast{position:fixed;bottom:20px;right:20px;background:#183b4e;border:1px solid var(--blue);padding:13px 18px;border-radius:10px;display:none;z-index:20;max-width:90vw}
-footer{text-align:center;color:#71839d;font-size:12px;padding:25px}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:15;padding:15px}
-.modalbox{max-width:450px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left}
-@media(max-width:950px){
-.sidebar{width:68px;padding:12px 7px}.logo{font-size:0;padding:12px 4px}.logo span{font-size:17px}
-.nav button{font-size:0;justify-content:center;padding:12px 3px}.nav button b{font-size:18px}
-.navlabel{font-size:0}.main{margin-left:68px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:560px){
-.content{padding:15px}.topbar{padding:0 12px}.grid,.grid2{grid-template-columns:1fr}
-h1{font-size:23px}.topbar .brandtext{display:none}
-}
-</style>
-</head>
-<body>
-<div class="app">
-<aside class="sidebar">
- <div class="logo">CYBER <span>ARENA</span></div>
- <div class="navlabel">MAIN MENU</div>
- <nav class="nav">
-  <button class="active" onclick="showPage('dashboard',this)"><b>▦</b> Dashboard</button>
-  <button onclick="showPage('academy',this)"><b>⌘</b> Academy</button>
-  <button onclick="showPage('roadmap',this)"><b>◇</b> Roadmap</button>
-  <button onclick="showPage('ctf',this)"><b>⚑</b> CTF Arena</button>
-  <button onclick="showPage('kali',this)"><b>⌁</b> Kali Lab</button>
-  <button onclick="showPage('ai',this)"><b>✧</b> AI Tutor</button>
-  <div class="navlabel">COMMUNITY</div>
-  <button onclick="showPage('community',this)"><b>◉</b> Community</button>
-  <button onclick="showPage('leaderboard',this)"><b>♛</b> Leaderboard</button>
-  <button onclick="showPage('profile',this)"><b>◌</b> My Profile</button>
-  <button onclick="showPage('achievements',this)"><b>🏆</b> Achievements</button>
-  <div class="navlabel">ACCOUNT</div>
-  <button onclick="showPage('plans',this)"><b>✦</b> Plans & PRO</button>
-  <button onclick="showPage('admin',this)"><b>⚙</b> Admin Panel</button>
-  <button onclick="showPage('settings',this)"><b>☷</b> Settings</button>
- </nav>
- <div class="card" style="padding:10px;margin-top:20px">
-  <div class="muted">YOUR MEMBERSHIP</div>
-  <b id="sidePlan">FREE</b>
-  <button class="btn probtn small" style="width:100%;margin-top:10px" onclick="showPage('plans')">Upgrade PRO</button>
- </div>
-</aside>
-
-<main class="main">
-<header class="topbar">
- <div><b class="brandtext">CYBER ARENA</b> <span class="muted">/ Ultimate platform</span></div>
- <div class="topright">
-  <span class="badge" id="planBadge">FREE PLAN</span>
-  <span id="topName">Guest</span>
-  <img id="topAvatar" class="avatar" alt="Profile">
-  <button class="btn secondary small" id="loginBtn" onclick="googleLogin()">Google Login</button>
-  <button class="btn secondary small hidden" id="logoutBtn" onclick="logout()">Logout</button>
- </div>
-</header>
-
-<div class="content">
-
-<section id="dashboard" class="page active">
- <h1>Welcome to CYBER ARENA <span class="blue">◆</span></h1>
- <p class="sub">Your cybersecurity learning journey starts here.</p>
- <div class="grid">
-  <div class="card"><div class="muted">TOTAL XP</div><div class="stat blue" id="xpStat">0</div><div class="muted">Experience points</div></div>
-  <div class="card"><div class="muted">LEVEL</div><div class="stat green" id="levelStat">1</div><div class="muted">Your current level</div></div>
-  <div class="card"><div class="muted">COMPLETED</div><div class="stat purple" id="roomsStat">0</div><div class="muted">Lessons and challenges</div></div>
-  <div class="card"><div class="muted">BADGES</div><div class="stat gold" id="badgesStat">0</div><div class="muted">Achievements earned</div></div>
- </div>
- <div class="card">
-  <div class="row"><div><h2>Learning progress</h2><p class="muted">Progress to next level</p></div><b id="xpLabel">0 / 100 XP</b></div>
-  <div class="progress"><span id="xpBar"></span></div>
- </div>
- <div class="grid2">
-  <div class="card">
-   <h2>Continue learning</h2>
-   <div class="room"><span class="tag">BEGINNER</span><h3>Linux Fundamentals</h3><p class="muted">Learn Linux concepts and commands.</p><button class="btn" onclick="showPage('academy')">Open Academy</button></div>
-   <div class="room"><span class="tag">PRACTICE</span><h3>CTF Arena</h3><p class="muted">Solve safe educational puzzles.</p><button class="btn secondary" onclick="showPage('ctf')">Start challenge</button></div>
-  </div>
-  <div class="card">
-   <h2>Daily mission</h2><p class="muted">Complete today's learning mission.</p>
-   <div class="stat green">+25 XP</div>
-   <button class="btn greenbtn" onclick="dailyMission()">Claim daily mission</button>
-   <p id="missionStatus" class="muted"></p>
-  </div>
- </div>
- <div class="card"><h2>Recent activity</h2><div id="recentActivity" class="muted">No activity yet. Start a lesson!</div></div>
-</section>
-
-<section id="academy" class="page">
- <h1>Cybersecurity Academy</h1><p class="sub">Learn security fundamentals step by step.</p>
- <div class="grid">
-  <div class="card"><span class="tag">BEGINNER</span><h2>Linux Fundamentals</h2><p class="muted">Files, directories, permissions and shell basics.</p><button class="btn" onclick="openLesson('Linux Fundamentals')">Start course</button></div>
-  <div class="card"><span class="tag">BEGINNER</span><h2>Networking</h2><p class="muted">IP, DNS, ports, protocols and routing.</p><button class="btn" onclick="openLesson('Networking Basics')">Start course</button></div>
-  <div class="card"><span class="tag">INTERMEDIATE</span><h2>Web Security</h2><p class="muted">HTTP, cookies, sessions and secure design.</p><button class="btn" onclick="openLesson('Web Security')">Start course</button></div>
-  <div class="card"><span class="tag">BEGINNER</span><h2>Digital Safety</h2><p class="muted">Privacy, phishing awareness and passwords.</p><button class="btn" onclick="openLesson('Digital Safety')">Start course</button></div>
-  <div class="card"><span class="tag">BEGINNER</span><h2>Python Basics</h2><p class="muted">Programming concepts for beginners.</p><button class="btn" onclick="openLesson('Python Basics')">Start course</button></div>
-  <div class="card"><span class="tag">INTERMEDIATE</span><h2>Security Concepts</h2><p class="muted">Risk, defense, updates and access control.</p><button class="btn" onclick="openLesson('Security Concepts')">Start course</button></div>
- </div>
- <div class="card" id="lessonBox"><h2>Course lesson</h2><p class="muted">Choose a course to see its lesson.</p></div>
-</section>
-
-<section id="roadmap" class="page">
- <h1>Learning Roadmap</h1><p class="sub">Your path from beginner to advanced concepts.</p>
- <div class="card">
-  <div class="room"><span class="badge">01 · BEGINNER</span><h2>Computer & Linux Basics</h2><p class="muted">Understand operating systems, files and terminal basics.</p></div>
-  <div class="room"><span class="badge">02 · BEGINNER</span><h2>Networking Foundations</h2><p class="muted">Learn IP addresses, DNS, TCP and HTTP.</p></div>
-  <div class="room"><span class="badge">03 · INTERMEDIATE</span><h2>Web Security Fundamentals</h2><p class="muted">Learn common web risks and defensive practices.</p></div>
-  <div class="room"><span class="badge">04 · INTERMEDIATE</span><h2>Defensive Security</h2><p class="muted">Logs, updates, access control and incident response.</p></div>
-  <div class="room"><span class="badge">05 · ADVANCED</span><h2>Authorized CTF Practice</h2><p class="muted">Practice only in dedicated training environments.</p></div>
- </div>
-</section>
-
-<section id="ctf" class="page">
- <h1>CTF Arena ⚑</h1><p class="sub">Educational challenges in fictional training environments.</p>
- <div class="card">
-  <div class="row"><h2>Challenge 01 — Hidden Message</h2><span class="tag">EASY · 50 XP</span></div>
-  <p>Decode this Base64 text: <b class="blue">Q1lCRVJBUkVOQQ==</b></p>
-  <p class="muted">Hint: Base64 is a text encoding format, not encryption.</p>
-  <input id="flag1" placeholder="Enter decoded answer">
-  <button class="btn" onclick="checkFlag()">Submit answer</button><p id="flagResult" class="muted"></p>
- </div>
- <div class="card">
-  <div class="row"><h2>Challenge 02 — Networking</h2><span class="tag">EASY · 30 XP</span></div>
-  <p>Which protocol translates domain names into IP addresses?</p>
-  <button class="btn secondary" onclick="quizAnswer(false)">HTTP</button>
-  <button class="btn secondary" onclick="quizAnswer(true)">DNS</button>
-  <button class="btn secondary" onclick="quizAnswer(false)">FTP</button>
-  <p id="quizResult" class="muted"></p>
- </div>
- <div class="card">
-  <div class="row"><h2>Challenge 03 — Password Safety</h2><span class="tag">EASY · 25 XP</span></div>
-  <p>Which is the safest password habit?</p>
-  <button class="btn secondary" onclick="passwordQuiz(false)">Reuse one password everywhere</button>
-  <button class="btn secondary" onclick="passwordQuiz(true)">Use unique long passwords</button>
-  <p id="passwordResult" class="muted"></p>
- </div>
-</section>
-
-<section id="kali" class="page">
- <h1>Kali Linux Lab ⌁</h1><p class="sub">Safe educational terminal simulator. Not a real shell.</p>
- <div class="card">
-  <div class="row"><h2>Training Terminal</h2><span class="badge">SAFE SIMULATOR</span></div>
-  <div class="terminal">
-   <div class="output" id="terminalOutput">CYBER ARENA TRAINING TERMINAL
-Educational simulation — no real commands executed.
-Type help to view available commands.
-
-student@arena:~$</div>
-   <div class="row" style="gap:6px">
-    <input id="terminalInput" placeholder="Type help..." onkeydown="if(event.key==='Enter')runTerminal()">
-    <button class="btn greenbtn" onclick="runTerminal()">Run</button>
-   </div>
-  </div>
-  <p class="muted">Available: help, whoami, pwd, ls, date, courses, about, clear.</p>
- </div>
- <div class="card"><h2>Real Kali connection</h2><p class="muted">A real browser terminal requires a separate authenticated backend, isolated training containers and resource limits. GitHub Pages cannot run Docker itself.</p><span class="badge">Backend not connected</span></div>
-</section>
-
-<section id="ai" class="page">
- <h1>AI Cyber Tutor ✧</h1><p class="sub">A demo learning assistant for cybersecurity basics.</p>
- <div class="card">
-  <div id="aiMessages" class="room">🤖 Welcome! Ask me about Linux, networking, CTF, or digital safety.</div>
-  <textarea id="aiQuestion" placeholder="Ask a learning question..."></textarea>
-  <button class="btn" onclick="askTutor()">Ask Tutor</button>
-  <p class="muted">This is a demo tutor. A real AI service needs a protected backend API.</p>
- </div>
-</section>
-
-<section id="community" class="page">
- <h1>Community ◉</h1><p class="sub">Share what you learned with other learners.</p>
- <div class="card"><h2>Create post</h2><textarea id="postText" placeholder="Share your learning progress..."></textarea><button class="btn" onclick="publishPost()">Publish</button></div>
- <div id="postsList"></div>
- <p class="muted">Posts in this version are stored in this browser only.</p>
-</section>
-
-<section id="leaderboard" class="page">
- <h1>Leaderboard ♛</h1><p class="sub">Local demo ranking. Global ranking requires a secure database.</p>
- <div class="card"><table><thead><tr><th>Rank</th><th>Member</th><th>XP</th></tr></thead><tbody id="leaderRows"></tbody></table></div>
-</section>
-
-<section id="profile" class="page">
- <h1>My Profile</h1><p class="sub">Your personal Cyber Arena identity.</p>
- <div class="card">
-  <div class="row" style="justify-content:flex-start">
-   <img id="profileAvatar" class="profilepic" alt="Profile picture">
-   <div><h2 id="profileTitle">Guest</h2><span id="profilePlan" class="badge">FREE MEMBER</span></div>
-  </div>
-  <label>Profile picture</label><input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp" onchange="previewAvatar(event)">
-  <label>Display name</label><input id="displayName" placeholder="Your username">
-  <label>Bio</label><textarea id="bio" placeholder="Write your bio..."></textarea>
-  <button class="btn" onclick="saveProfile()">Save profile</button>
-  <p class="muted">Local profile changes are saved in this browser. Firebase account photo/name can sync when signed in.</p>
- </div>
- <div class="card"><h2>My statistics</h2><p id="profileStats" class="muted"></p></div>
-</section>
-
-<section id="achievements" class="page">
- <h1>Achievements 🏆</h1><p class="sub">Earn badges by learning and completing challenges.</p>
- <div class="grid">
-  <div class="card"><div class="stat gold">★</div><h3>First Steps</h3><p class="muted">Complete your first lesson.</p><span id="badgeFirst" class="badge">Locked</span></div>
-  <div class="card"><div class="stat blue">⚑</div><h3>CTF Explorer</h3><p class="muted">Complete your first CTF challenge.</p><span id="badgeCTF" class="badge">Locked</span></div>
-  <div class="card"><div class="stat green">◆</div><h3>Level Up</h3><p class="muted">Reach 100 XP.</p><span id="badgeLevel" class="badge">Locked</span></div>
-  <div class="card"><div class="stat purple">✧</div><h3>Daily Learner</h3><p class="muted">Claim a daily mission.</p><span id="badgeDaily" class="badge">Locked</span></div>
- </div>
- <div class="card"><h2>My badges</h2><p id="myBadges" class="muted">No badges earned yet.</p></div>
-</section>
-
-<section id="plans" class="page">
- <h1>Plans & Membership ✦</h1><p class="sub">Choose the learning plan that suits you.</p>
- <div class="grid2">
-  <div class="card">
-   <span class="badge">START HERE</span><h2>FREE PLAN</h2><div class="price">0 DH</div>
-   <ul class="list"><li>Basic learning paths</li><li>Starter CTF challenges</li><li>Profile and XP</li><li>Safe terminal simulator</li><li>Community demo</li><li>Basic achievements</li></ul>
-   <button class="btn secondary" onclick="selectFree()">Select FREE</button>
-  </div>
-  <div class="card" style="border-color:#8b6be7;background:linear-gradient(145deg,#211b3c,#101a2b)">
-   <span class="badge">✦ POPULAR · PRO</span><h2>PRO PLAN</h2><div class="price">20 DH <small style="font-size:13px">/ month</small></div>
-   <ul class="list"><li>All learning paths</li><li>All CTF challenges</li><li>Advanced progress tracking</li><li>AI tutor when connected</li><li>PRO profile badge</li><li>Extra themes and badges</li><li>Priority missions</li></ul>
-   <button class="btn probtn" onclick="requestPro()">Request PRO activation</button>
-  </div>
- </div>
- <div class="card"><h2>Membership status</h2><p id="proStatus" class="muted">FREE membership</p><p class="muted">This is a demo subscription interface. No money is collected. Real payments require a legitimate payment provider and verified server-side activation.</p></div>
-</section>
-
-<section id="admin" class="page">
- <h1>Admin Dashboard ⚙</h1><p class="sub">Demo administration interface.</p>
- <div class="grid">
-  <div class="card"><div class="muted">LOCAL POSTS</div><div class="stat" id="adminPosts">0</div></div>
-  <div class="card"><div class="muted">LOCAL XP</div><div class="stat blue" id="adminXP">0</div></div>
-  <div class="card"><div class="muted">PRO REQUEST</div><div class="stat purple" id="adminPro">0</div></div>
-  <div class="card"><div class="muted">COMPLETIONS</div><div class="stat green" id="adminRooms">0</div></div>
- </div>
- <div class="card"><h2>PRO request</h2><p id="adminProText" class="muted">No pending request.</p><button class="btn greenbtn" onclick="approveProDemo()">Approve demo activation</button><p class="muted">Demo-only local action. Do not use this as real payment verification or real admin security.</p></div>
- <div class="card"><h2>Add learning announcement</h2><input id="announcement" placeholder="Announcement title"><button class="btn" onclick="addAnnouncement()">Publish announcement</button><div id="announcementList"></div></div>
- <div class="card"><h2>Admin security</h2><p class="muted">This page is a frontend demo, not a protected admin system. Real admin access must be enforced by Firebase security rules or a trusted backend. Never rely on hiding a button or a client-side password.</p></div>
-</section>
-
-<section id="settings" class="page">
- <h1>Settings ☷</h1><p class="sub">Manage your local experience.</p>
- <div class="card"><h2>Appearance</h2><button class="btn secondary" onclick="toggleTheme()">Toggle Dark / Light Mode</button></div>
- <div class="card"><h2>Account</h2><p id="authStatus" class="muted">Not signed in.</p><button class="btn secondary" onclick="googleLogin()">Sign in with Google</button><button class="btn secondary" onclick="logout()">Sign out</button></div>
- <div class="card"><h2>Data</h2><button class="btn secondary" onclick="exportProgress()">Export progress</button> <button class="btn danger" onclick="resetProgress()">Reset local progress</button></div>
-</section>
-
-<footer>CYBER ARENA ULTIMATE © 2026 · Learn ethically. Practice legally.</footer>
-</div>
-</main>
-</div>
-
-<div id="toast" class="toast"></div>
-
+:root{--bg:#060a14;--p:#0d1526;--p2:#121d33;--ln:#1c2b47;--tx:#d9e5f6;--mu:#7f93b2;--g:#2cff9a;--c:#27d8ff;--w:#ffb84d;--r:#ff5d73;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Sora,system-ui,sans-serif}
+a{color:var(--c);text-decoration:none}h1,h2,h3{margin:.2em 0 .5em;line-height:1.2}.mu{color:var(--mu)}.mono{font-family:var(--mono)}
+button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.btn{background:linear-gradient(90deg,var(--g),var(--c));color:#04101a;border:0;border-radius:8px;padding:.55em 1.1em;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 18px #27d8ff44}.btn.o{background:none;color:var(--c);border:1px solid var(--c)}.btn.d{background:var(--r);color:#fff}.btn.s{padding:.25em .7em;font-size:13px}.btn:disabled{opacity:.5;cursor:wait}
+input,textarea,select{background:#08101e;border:1px solid var(--ln);border-radius:8px;padding:.6em .8em;width:100%}
+label{display:block;margin:.6em 0 .2em;font-size:13px;color:var(--mu)}.err{color:var(--r);font-size:13px;min-height:1.2em}
+#auth{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 20% 10%,#0f2a3a,transparent 50%),var(--bg)}
+.box{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:28px;width:min(420px,100%)}
+.box h1{font-size:26px;font-weight:800;letter-spacing:.02em}.box h1 b{color:var(--g)}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.tabs button{background:none;border:1px solid var(--ln);border-radius:20px;padding:.3em .9em;cursor:pointer;color:var(--mu)}.tabs .on{color:var(--g);border-color:var(--g)}
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--p);border-right:1px solid var(--ln);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+aside .logo{font-weight:800;padding:4px 10px 14px;font-size:17px}aside .logo b{color:var(--g)}
+aside a{display:flex;gap:10px;padding:.55em .8em;border-radius:8px;color:var(--mu);margin:2px 0;transition:background .15s,color .15s}
+aside a:hover{background:var(--p2);color:var(--tx)}aside a.on{background:#2cff9a18;color:var(--g);box-shadow:inset 3px 0 var(--g)}
+header{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:#060a14ee;backdrop-filter:blur(8px);z-index:5}
+header .sp{flex:1}#burger{display:none}.chip{background:var(--p2);border:1px solid var(--ln);border-radius:20px;padding:.2em .8em;font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--p2);border:1px solid var(--g);object-fit:cover;display:inline-grid;place-items:center;font-weight:600}
+main{padding:24px;max-width:1100px;width:100%}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s}a.card,.card.h:hover{border-color:var(--c)}a.card{color:var(--tx);display:block}a.card:hover{transform:translateY(-2px)}
+.stat b{display:block;font-size:26px;color:var(--g)}.bar{height:8px;background:#0a1120;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--c));transition:width .6s}
+.tag{font-size:12px;border-radius:5px;padding:.1em .6em;border:1px solid var(--ln)}.Beginner{color:var(--g)}.Intermediate{color:var(--w)}.Advanced{color:var(--r)}
+.banner{background:#ffb84d18;border:1px solid var(--w);color:var(--w);border-radius:8px;padding:.6em .9em;margin-bottom:14px;font-size:13px}
+.ok{color:var(--g)}.lock{opacity:.6}.sec{margin:26px 0 10px}pre,code{font-family:var(--mono);font-size:13px}pre{background:#08101e;border:1px solid var(--ln);border-radius:8px;padding:10px;overflow:auto;white-space:pre-wrap}
+.term{background:#050810;border:1px solid var(--ln);border-radius:10px;font-family:var(--mono);font-size:13px;margin:12px 0;overflow:hidden}
+.tbar{background:var(--p2);padding:5px 12px;color:var(--mu);font-size:12px}.tout{height:210px;overflow:auto;padding:10px;white-space:pre-wrap;color:#b8f5d6}.tout .cm{color:var(--c)}
+.tin{display:flex;gap:8px;padding:6px 10px;border-top:1px solid var(--ln)}.tin input{border:0;background:none;padding:0;font-family:var(--mono)}.ps{color:var(--g);white-space:nowrap}
+table{width:100%;border-collapse:collapse}td,th{padding:.5em;border-bottom:1px solid var(--ln);text-align:left}
+.post{margin:10px 0}.rep{margin-left:22px;border-left:2px solid var(--ln);padding-left:10px}
+.chat{height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px}.m{padding:.5em .8em;border-radius:10px;max-width:85%;white-space:pre-wrap}.m.u{background:#27d8ff22;align-self:flex-end}.m.a{background:var(--p2)}
+.days{display:flex;gap:8px;align-items:end;height:90px}.days div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.days i{display:block;background:linear-gradient(var(--c),var(--g));border-radius:4px 4px 0 0;min-height:2px}
+#toasts{position:fixed;right:14px;bottom:14px;display:grid;gap:8px;z-index:20}.t{background:var(--p2);border-left:4px solid var(--g);padding:.6em 1em;border-radius:8px;animation:in .25s}.t.e{border-color:var(--r)}@keyframes in{from{transform:translateX(30px);opacity:0}}
+#bellp{position:absolute;right:20px;top:56px;width:min(320px,90vw);display:none}.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--c);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:fixed;left:-250px;width:230px;z-index:30;transition:left .25s}aside.open{left:0}#burger{display:block}main{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="auth" hidden><div class="box"><h1>CYBER ARENA <b>ULTIMATE</b></h1><p class="mu">Learn security. Practise legally. Rank up.</p><div id="authBody"></div></div></div>
+<div id="app" hidden><aside id="side"><div class="logo">▣ CYBER <b>ARENA</b></div><nav id="nav"></nav></aside>
+<div><header><button class="btn o s" id="burger" data-a="menu" aria-label="Menu">☰</button><span class="sp"></span><span class="chip" id="hx"></span><button class="btn o s" data-a="bell" aria-label="Notifications">🔔</button><a href="#/profile" id="hav"></a></header>
+<div class="card" id="bellp"></div><main id="view"><span class="spin"></span></main></div></div>
+<div id="toasts" aria-live="polite"></div>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,addDoc,doc,getDoc,setDoc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-co// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDQyaXJ2rKGVE3FZX27PhyanujJ2pDJXqE",
-  authDomain: "cyber-arena-79714.firebaseapp.com",
-  projectId: "cyber-arena-79714",
-  storageBucket: "cyber-arena-79714.firebasestorage.app",
-  messagingSenderId: "232947667480",
-  appId: "1:232947667480:web:8c7dfa8fa7e41f40eaa96d",
-  measurementId: "G-L26EKCBY5W"
-};nst firebaseConfig={
- apiKey:"AIzaSyDQyaJ2XrKGVE3FZX27PhyanuJj2JXqE",
- authDomain:"cyber-arena-79714.firebaseapp.com",
- projectId:"cyber-arena-79714",
- storageBucket:"cyber-arena-79714.firebasestorage.app",
- messagingSenderId:"232947667480",
- appId:"1:232947667480:web:8c7dfa8fa7e41f40eaa96d",
- measurementId:"G-L26EKCBY5W"
-};
+/* ===== CONFIG: paste your Firebase web config (public by design; security comes from firestore.rules) ===== */
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+const AI_ENDPOINT="";  // optional: URL of YOUR backend proxy that holds the AI key. Never put a key here.
+const LIVE=!!FIREBASE_CONFIG.apiKey;
 
-let auth=null,storage=null,currentUser=null;
-try{
- const app=initializeApp(firebaseConfig);
- auth=getAuth(app);
- storage=getStorage(app);
- onAuthStateChanged(auth,user=>{
-  currentUser=user;
-  document.getElementById("loginBtn").classList.toggle("hidden",!!user);
-  document.getElementById("logoutBtn").classList.toggle("hidden",!user);
-  document.getElementById("authStatus").textContent=user?"Signed in as "+user.email:"Not signed in.";
-  if(user){
-   if(user.displayName&&!data.nameChanged)data.name=user.displayName;
-   if(user.photoURL&&!data.avatar)data.avatar=user.photoURL;
-   render();
-  }
- });
-}catch(e){console.error("Firebase setup:",e)}
-window.googleLogin=async()=>{
- if(!auth){notify("Firebase initialization failed. Check your config.");return}
- try{await signInWithPopup(auth,new GoogleAuthProvider());notify("Google login successful")}
- catch(e){notify("Login error: "+e.code)}
-};
-window.logout=async()=>{
- if(!auth)return;
- try{await signOut(auth);notify("Signed out")}
- catch(e){notify("Logout error")}
-};
-window.uploadAvatarToFirebase=async(file)=>{
- if(!currentUser||!storage)return null;
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
- const imageRef=ref(storage,"avatars/"+currentUser.uid+"/"+Date.now()+"_"+safeName);
- await uploadBytes(imageRef,file);
- return await getDownloadURL(imageRef);
-};
-</script>
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=k=>JSON.parse(localStorage.getItem('ca_'+k)||'null'),S=(k,v)=>localStorage.setItem('ca_'+k,JSON.stringify(v));
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function toast(m,e){const d=document.createElement('div');d.className='t'+(e?' e':'');d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3800)}
+const today=()=>new Date().toISOString().slice(0,10),ago=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+let auth,fs,me=null,uid=null,pendingName='';
+if(LIVE){const app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);fs=getFirestore(app)}
 
-<script>
-const DEFAULT={
- xp:0,rooms:[],badges:[],name:"Guest",nameChanged:false,bio:"",
- avatar:"",plan:"FREE",posts:[],proRequest:false,missionDate:"",
- announcements:[]
+/* ===== data layer: Firestore when configured, otherwise browser-local demo storage ===== */
+const db={
+ async list(c){if(LIVE){const s=await getDocs(collection(fs,c));return s.docs.map(d=>({id:d.id,...d.data()}))}return L(c)||[]},
+ async add(c,o){if(LIVE)return(await addDoc(collection(fs,c),o)).id;const a=L(c)||[],id='l'+Date.now()+Math.random().toString(36).slice(2,5);a.push({id,...o});S(c,a);return id},
+ async upd(c,id,p){if(LIVE)return updateDoc(doc(fs,c,id),p);const a=L(c)||[],i=a.findIndex(x=>x.id==id);if(i>-1)Object.assign(a[i],p);S(c,a)},
+ async del(c,id){if(LIVE)return deleteDoc(doc(fs,c,id));S(c,(L(c)||[]).filter(x=>x.id!=id))},
+ async users(){return LIVE?db.list('users'):[{id:'local',...me}]}
 };
-let data;
-try{data={...DEFAULT,...JSON.parse(localStorage.getItem("cyberArenaUltimate")||"{}")}}
-catch(e){data={...DEFAULT}}
-let pendingAvatar=null;
-function persist(){localStorage.setItem("cyberArenaUltimate",JSON.stringify(data));render()}
-function notify(msg){
- const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
- clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",3000);
-}
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- render();
-}
-function addXP(n){
- data.xp+=n;
- if(data.xp>=100&&!data.badges.includes("Level Up"))data.badges.push("Level Up");
- persist();notify("+"+n+" XP earned!");
-}
-function dailyMission(){
- const today=new Date().toISOString().slice(0,10);
- if(data.missionDate===today){notify("Daily mission already claimed.");return}
- data.missionDate=today;
- if(!data.badges.includes("Daily Learner"))data.badges.push("Daily Learner");
- addXP(25);
-}
-function completeRoom(name,xp){
- if(data.rooms.includes(name)){notify("Already completed.");return}
- data.rooms.push(name);
- if(!data.badges.includes("First Steps"))data.badges.push("First Steps");
- addXP(xp);
-}
-function openLesson(name){
- const lessons={
- "Linux Fundamentals":"Linux is an operating system. Learn how files, folders, users and permissions work. Practice basic commands in a safe local environment.",
- "Networking Basics":"Learn IP addresses, DNS, TCP, UDP, ports and how data moves between devices.",
- "Web Security":"Learn HTTP, cookies, sessions, secure input handling and common web security principles.",
- "Digital Safety":"Use unique passwords, enable multi-factor authentication, keep software updated and recognize suspicious messages.",
- "Python Basics":"Learn variables, data types, conditions, loops and functions using small educational examples.",
- "Security Concepts":"Understand confidentiality, integrity, availability, risk assessment and defense in depth."
- };
- const box=document.getElementById("lessonBox");
- box.innerHTML="<h2>"+escapeHTML(name)+"</h2><p>"+escapeHTML(lessons[name]||"Introduction to this learning path.")+"</p><div class='room'><b>Learning objective</b><p class='muted'>Understand the concept, take notes and practice only in authorized training environments.</p><button class='btn' id='finishLessonBtn'>Mark lesson complete · +20 XP</button></div>";
- document.getElementById("finishLessonBtn").onclick=()=>completeRoom(name,20);
-}
-function checkFlag(){
- const v=document.getElementById("flag1").value.trim().toUpperCase();
- if(v==="CYBERARENA"){
-  document.getElementById("flagResult").textContent="Correct! You decoded the training message.";
-  completeRoom("Hidden Message",50);
- }else document.getElementById("flagResult").textContent="Not correct yet. Check the Base64 decoding.";
-}
-function quizAnswer(correct){
- document.getElementById("quizResult").textContent=correct?"Correct! DNS resolves domain names to IP addresses.":"Try again.";
- if(correct)completeRoom("Networking Quiz",30);
-}
-function passwordQuiz(correct){
- document.getElementById("passwordResult").textContent=correct?"Correct! Unique long passwords are safer.":"Try again.";
- if(correct)completeRoom("Password Safety",25);
-}
-function runTerminal(){
- const input=document.getElementById("terminalInput"),out=document.getElementById("terminalOutput");
- const cmd=input.value.trim().toLowerCase();input.value="";if(!cmd)return;
- const responses={
- help:"Available commands:\nhelp\nwhoami\npwd\nls\ndate\ncourses\nabout\nclear",
- whoami:"student@cyber-arena (simulated user)",
- pwd:"/home/student (simulated directory)",
- ls:"lessons/   notes.txt   practice/   README.txt",
- date:new Date().toString(),
- courses:"Linux Fundamentals\nNetworking Basics\nWeb Security\nDigital Safety\nPython Basics",
- about:"Safe educational simulator. No real operating-system commands are executed."
- };
- if(cmd==="clear"){out.textContent="CYBER ARENA TRAINING TERMINAL\n";return}
- out.textContent+="\nstudent@arena:~$ "+escapeHTML(cmd)+"\n"+(responses[cmd]||"Command unavailable in this safe simulator.")+"\n\nstudent@arena:~$";
-}
-function askTutor(){
- const q=document.getElementById("aiQuestion").value.trim();if(!q)return;
- const l=q.toLowerCase();let a="Try asking about one topic at a time. I can explain basic Linux, networking, CTF and digital safety concepts.";
- if(l.includes("linux")||l.includes("kali"))a="Linux is an operating system. Begin with directories, files, permissions and basic terminal concepts. Use a lab you own or have permission to use.";
- else if(l.includes("network")||l.includes("dns")||l.includes("ip"))a="Networking connects devices. Learn IP addressing, DNS, ports, TCP, UDP and HTTP. DNS helps translate domain names into IP addresses.";
- else if(l.includes("ctf"))a="CTF stands for Capture The Flag. It is a set of educational puzzles designed to teach security skills in authorized environments.";
- else if(l.includes("password"))a="Use long, unique passwords for each account, store them in a reputable password manager and enable multi-factor authentication.";
- else if(l.includes("web"))a="Web security includes protecting user input, sessions, authentication, data and server configuration.";
- const box=document.getElementById("aiMessages");
- box.innerHTML+="<p><b>You:</b> "+escapeHTML(q)+"</p><p><b>🤖 Tutor:</b> "+escapeHTML(a)+"</p>";
- document.getElementById("aiQuestion").value="";
-}
-function publishPost(){
- const v=document.getElementById("postText").value.trim();if(!v)return;
- data.posts.unshift({name:data.name,text:v,date:new Date().toLocaleString()});
- document.getElementById("postText").value="";persist();notify("Post published locally.");
-}
-function previewAvatar(e){
- const f=e.target.files[0];if(!f)return;
- if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>2*1024*1024){notify("Choose JPG, PNG or WebP under 2MB.");return}
- pendingAvatar=f;
- const reader=new FileReader();reader.onload=()=>{document.getElementById("profileAvatar").src=reader.result};reader.readAsDataURL(f);
-}
-async function saveProfile(){
- data.name=document.getElementById("displayName").value.trim()||"Guest";
- data.nameChanged=true;
- data.bio=document.getElementById("bio").value.trim();
- if(pendingAvatar){
-  try{
-   if(window.uploadAvatarToFirebase){
-    const url=await window.uploadAvatarToFirebase(pendingAvatar);
-    if(url){data.avatar=url}
-   }
-  }catch(e){notify("Avatar upload failed. Check Firebase Storage rules.");}
-  if(!data.avatar){
-   const reader=new FileReader();
-   reader.onload=()=>{data.avatar=reader.result;persist();};
-   reader.readAsDataURL(pendingAvatar);
-  }
-  if(data.avatar&&window.currentUser){}
- }
- try{
-  if(window.updateFirebaseProfile)await window.updateFirebaseProfile(data.name,data.avatar);
- }catch(e){}
- persist();notify("Profile saved.");
-}
-function requestPro(){
- data.proRequest=true;persist();
- notify("PRO request saved. No payment was taken.");
-}
-function selectFree(){
- data.plan="FREE";persist();notify("FREE plan selected.");
-}
-function approveProDemo(){
- if(!data.proRequest){notify("No PRO request found.");return}
- data.plan="PRO";data.proRequest=false;persist();
- notify("Demo PRO activated locally. Not payment verified.");
-}
-function addAnnouncement(){
- const v=document.getElementById("announcement").value.trim();if(!v)return;
- data.announcements.unshift(v);document.getElementById("announcement").value="";
- persist();notify("Announcement added locally.");
-}
-function toggleTheme(){
- const light=document.body.dataset.theme!=="light";
- document.body.dataset.theme=light?"light":"dark";
- const vars=light?
- {"--bg":"#edf3fa","--panel":"#ffffff","--panel2":"#f2f6fc","--line":"#d1dce9","--text":"#132238","--muted":"#60728a"}:
- {"--bg":"#080d18","--panel":"#101a2b","--panel2":"#14243a","--line":"#273c59","--text":"#edf5ff","--muted":"#91a5c0"};
- for(const [k,v] of Object.entries(vars))document.documentElement.style.setProperty(k,v);
-}
-function exportProgress(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cyber-arena-progress.json";a.click();URL.revokeObjectURL(a.href);
-}
-function resetProgress(){
- if(confirm("Reset all local progress? This cannot be undone.")){
-  data={...DEFAULT};persist();notify("Local progress reset.");
- }
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function render(){
- const level=Math.floor(data.xp/100)+1,progress=data.xp%100;
- const el=(id)=>document.getElementById(id);
- el("xpStat").textContent=data.xp;el("levelStat").textContent=level;
- el("roomsStat").textContent=data.rooms.length;el("badgesStat").textContent=data.badges.length;
- el("xpLabel").textContent=progress+" / 100 XP";el("xpBar").style.width=progress+"%";
- el("topName").textContent=data.name;el("profileTitle").textContent=data.name;
- el("displayName").value=data.name;el("bio").value=data.bio;
- el("planBadge").textContent=data.plan+" PLAN";el("sidePlan").textContent=data.plan;
- el("profilePlan").textContent=data.plan+" MEMBER";
- el("profileStats").textContent=data.xp+" XP · Level "+level+" · "+data.rooms.length+" completions";
- el("myBadges").textContent=data.badges.length?data.badges.join(" · "):"No badges earned yet.";
- el("badgeFirst").textContent=data.badges.includes("First Steps")?"Unlocked":"Locked";
- el("badgeCTF").textContent=data.rooms.some(x=>["Hidden Message","Networking Quiz","Password Safety"].includes(x))?"Unlocked":"Locked";
- el("badgeLevel").textContent=data.badges.includes("Level Up")?"Unlocked":"Locked";
- el("badgeDaily").textContent=data.badges.includes("Daily Learner")?"Unlocked":"Locked";
- el("missionStatus").textContent=data.missionDate===new Date().toISOString().slice(0,10)?"Mission claimed today.":"Ready to claim.";
- el("recentActivity").textContent=data.rooms.length?data.rooms.slice(-5).reverse().join(" · "):"No activity yet.";
- el("proStatus").textContent=data.plan==="PRO"?"PRO membership active in this local demo.":data.proRequest?"PRO activation requested — awaiting verification.":"FREE membership.";
- el("adminPosts").textContent=data.posts.length;el("adminXP").textContent=data.xp;
- el("adminPro").textContent=data.proRequest?"1":"0";el("adminRooms").textContent=data.rooms.length;
- el("adminProText").textContent=data.proRequest?"A local PRO request is waiting.":"No pending request.";
- el("postsList").innerHTML=data.posts.map(p=>"<div class='card'><b>"+escapeHTML(p.name)+"</b><p>"+escapeHTML(p.text)+"</p><span class='muted'>"+escapeHTML(p.date||"Community post")+"</span></div>").join("")||"<div class='card muted'>No posts yet.</div>";
- el("announcementList").innerHTML=data.announcements.map(x=>"<div class='room'>"+escapeHTML(x)+"</div>").join("");
- el("leaderRows").innerHTML="<tr><td>1</td><td>"+escapeHTML(data.name)+" (You)</td><td>"+data.xp+" XP</td></tr>";
- ["topAvatar","profileAvatar"].forEach(id=>{const img=el(id);if(data.avatar)img.src=data.avatar;else img.removeAttribute("src")});
-}
-window.showPage=showPage;window.googleLogin=()=>notify("Google login is initialized when Firebase loads. Check your Firebase authorized domains if it fails.");
-window.logout=()=>notify("Use the sign-out button after Firebase has loaded.");
-window.dailyMission=dailyMission;window.openLesson=openLesson;window.checkFlag=checkFlag;
-window.quizAnswer=quizAnswer;window.passwordQuiz=passwordQuiz;window.runTerminal=runTerminal;
-window.askTutor=askTutor;window.publishPost=publishPost;window.previewAvatar=previewAvatar;
-window.saveProfile=saveProfile;window.requestPro=requestPro;window.selectFree=selectFree;
-window.approveProDemo=approveProDemo;window.addAnnouncement=addAnnouncement;
-window.toggleTheme=toggleTheme;window.exportProgress=exportProgress;window.resetProgress=resetProgress;
-render();
-</script>
-</body>
-</html>
+async function saveMe(){try{if(LIVE)await setDoc(doc(fs,'users',uid),me);else S('me',me)}catch(e){toast('Could not save progress: '+e.message,1)}}
+
+/* ===== content ===== */
+const PATHS=[
+{id:'fund',t:'Cybersecurity Fundamentals',i:'🛡',d:'Security goals, threats and the defender mindset.',L:[
+ {t:'The CIA triad',obj:['Name the three security goals','Match an incident to a goal'],body:'Security protects Confidentiality (only the right people can read data), Integrity (data is not silently changed) and Availability (systems work when needed).',ex:'Leaked password list → confidentiality\nTampered invoice → integrity\nDDoS attack → availability',q:'In the CIA triad, what does the "I" stand for?',a:['integrity'],h:'It is about data not being altered.',z:['Ransomware that locks your files mainly attacks…',['Confidentiality','Availability','Authentication'],1]}]},
+{id:'linux',t:'Linux Fundamentals',i:'🐧',d:'Move around a Linux system like a pro.',L:[
+ {t:'Navigating the filesystem',obj:['Use pwd, ls, cd and cat','Read a file'],body:'Everything in Linux is a file. pwd shows where you are, ls lists a folder, cd moves, cat prints a file.',ex:'$ pwd\n/home/student\n$ ls\n$ cat notes.txt',q:'Run ls then cat notes.txt in the terminal. What is the project name written in the note?',a:['arena-7'],h:'cat notes.txt',z:['Which command prints your current directory?',['ls','pwd','cd'],1]},
+ {t:'Hidden files',obj:['Reveal dotfiles with ls -a','Explore hidden folders'],body:'Names starting with a dot are hidden from a plain ls. Add -a to show them. Attackers and admins both use hidden files.',ex:'$ ls -a\n$ cd .hidden',q:'Use ls -a in /home/student. What is the name of the hidden folder?',a:['.hidden','.hidden/'],h:'ls -a',z:['Which flag shows hidden files?',['-l','-a','-h'],1]}]},
+{id:'net',t:'Networking',i:'🌐',d:'IP, ports, DNS and the protocols behind the web.',L:[
+ {t:'Ports and protocols',obj:['Know common ports','Explain what DNS does'],body:'A port identifies a service on a host. Web traffic uses 80 (HTTP) and 443 (HTTPS). DNS translates names like example.com into IP addresses.',ex:'22 SSH · 53 DNS · 80 HTTP · 443 HTTPS',q:'What is the default port for HTTPS?',a:['443'],h:'It is the secure sibling of port 80.',z:['Which system translates domain names to IPs?',['DHCP','DNS','NAT'],1]}]},
+{id:'web',t:'Web Security',i:'🕸',d:'How web apps break and how to defend them.',L:[
+ {t:'Injection basics',obj:['Define injection','Name the root cause'],body:'Injection happens when untrusted input is mixed with a command or query. Defend with parameterised queries and input validation.',ex:'Unsafe:  "SELECT * FROM users WHERE name=\'" + input + "\'"\nSafe:    prepared statement with a ? placeholder',q:'Which OWASP Top 10 category covers SQL injection?',a:['injection'],h:'The category is named after the attack class.',z:['Best defence against SQL injection?',['Hiding the login page','Parameterised queries','Longer passwords'],1]}]},
+{id:'py',t:'Python for Security',i:'🐍',d:'Automate checks and parse logs with Python.',L:[
+ {t:'Strings and logs',obj:['Use len() and split()','Parse a log line'],body:'Python makes log analysis fast. len() counts characters, split() cuts a string into parts.',ex:'line = "FAILED login from 10.0.0.5"\nip = line.split()[-1]\nprint(len("cyber"))',q:'What does len("cyber") return?',a:['5'],h:'Count the letters.',z:['What does "a b c".split() return?',['A list of 3 items','One string','An error'],0]}]},
+{id:'eth',t:'Ethical Hacking Concepts',i:'🎯',d:'Methodology, scope and legal boundaries.',L:[
+ {t:'The hacking methodology',obj:['Order the phases','Explain why permission matters'],body:'Ethical hackers work with written permission and a defined scope. Phases: reconnaissance, scanning, gaining access, maintaining access, reporting.',ex:'Recon → Scan → Exploit → Persist → Report',q:'Which phase comes first: reconnaissance or exploitation?',a:['reconnaissance','recon'],h:'You learn about the target before touching it.',z:['What makes testing legal?',['Good intentions','Written authorisation','Using free tools'],1]}]},
+{id:'for',t:'Digital Forensics',i:'🔍',d:'Preserve and analyse evidence.',pro:1,L:[
+ {t:'Evidence handling',obj:['Preserve evidence','Document custody'],body:'Evidence must be preserved unchanged. Hashes prove a copy matches the original, and a custody log records who handled it.',ex:'sha256sum disk.img',q:'What is the documented trail of who handled evidence called?',a:['chain of custody'],h:'Three words: chain of …',z:['A matching hash shows the file has…',['Not changed','Been encrypted','Been deleted'],0]}]},
+{id:'def',t:'Defensive Security',i:'🧱',d:'Monitor, detect and respond.',L:[
+ {t:'Logs and SIEM',obj:['Explain why logs matter','Define SIEM'],body:'Defenders collect logs from many systems into a SIEM to spot patterns such as repeated failed logins.',ex:'10 failed logins in 1 minute → alert',q:'In SIEM, what does the "M" stand for?',a:['management'],h:'Security Information and Event …',z:['Repeated failed logins may indicate…',['Brute-force attempt','A backup','A software update'],0]}]},
+{id:'cry',t:'Cryptography Basics',i:'🔐',d:'Hashing, encryption and classic ciphers.',pro:1,L:[
+ {t:'Classic ciphers',obj:['Apply ROT13','Know why classics are weak'],body:'ROT13 shifts each letter 13 places, so applying it twice returns the original. It is encoding for fun, not security.',ex:'a→n  b→o  c→p',q:'What is ROT13 of "abc"?',a:['nop'],h:'a→n, b→o, c→p.',z:['Is ROT13 secure encryption?',['Yes','No'],1]}]}];
+const XPL=60,CH0=[
+{id:'c1',t:'Welcome Flag',l:'Beginner',xp:50,d:'Open the terminal and read the flag file in your home directory.',hint:'cat flag.txt',h:'34d0e277541c77e56d887bed21292533e5bf96499670f94f9f2cea23568fe6c1'},
+{id:'c2',t:'Decode Me',l:'Beginner',xp:75,d:'Decode this Base64 text: Q1RGe2RlY29kZV9tZV9lYXN5fQ==',hint:'Try atob("…") in your browser console.',h:'aa4da67dca8ce437f8ca21225fc507e17d56af7758909a87e7dc4cb0e3f4c7fe'},
+{id:'c3',t:'Caesar’s Cousin',l:'Intermediate',xp:120,d:'Decode: PGS{ebg13_vf_snve}',hint:'Shift every letter 13 places. Digits and braces stay.',h:'48d59dd01eb2be6183b27f18f602b24adc58093ac0d3fcbfca3e68e684f0bd6b'},
+{id:'c4',t:'Hidden in Plain Sight',l:'Intermediate',xp:150,d:'A second flag hides in your home directory where plain ls does not show it.',hint:'ls -a, then explore.',h:'bc63503c4159ed66d48b44e55a846dc51d952c588065eaa4af34fddcb7a96307'},
+{id:'c5',t:'Single-Byte XOR',l:'Advanced',xp:300,d:'Every byte of this hex string was XORed with one secret byte: 697e6c5152455875435975584f5c4f58594348464f57',hint:'The plaintext starts with "CTF{". XOR the first byte with "C" to get the key.',h:'28671db4f314620bc280cbf4e4dfd91a560c3127f89b2f596a85809a33bce790'}];
+const BADGES=[['first','🚩 First Flag',m=>m.ch.length>=1],['hunter','🏴 Flag Hunter',m=>m.ch.length>=3],['learn','📘 Learner',m=>m.done.length>=3],['star','⭐ Rising Star',m=>m.xp>=500],['fire','🔥 3-Day Streak',m=>m.streak>=3],['shell','⌨ Shell Rookie',m=>m.cmds>=10]];
+const lvl=x=>Math.floor(x/200)+1,rid=(p,i)=>p.id+'-'+i;
+const isPro=()=>!!L('pro');
+
+/* ===== gamification ===== */
+async function award(xp,txt,ch){
+ me.xp+=xp;if(ch)me.cxp=(me.cxp||0)+xp;me.log=[{t:Date.now(),txt,xp},...me.log].slice(0,40);
+ const t=today();if(me.last!==t){me.streak=me.last===ago(1)?me.streak+1:1;me.last=t}
+ BADGES.forEach(([id,n,f])=>{if(!me.badges.includes(id)&&f(me)){me.badges.push(id);toast('Badge unlocked: '+n)}});
+ toast('+'+xp+' XP — '+txt);await saveMe();head()}
+
+/* ===== terminal simulator (client-side only; no real system access) ===== */
+const FS0={home:{student:{'notes.txt':'Project: ARENA-7\nHidden files start with a dot.','flag.txt':'CTF{welcome_to_arena}','.hidden':{'flag2.txt':'CTF{hidden_in_plain_sight}'}}},etc:{hostname:'arena-lab','os-release':'NAME="Arena Linux (simulated)"'},var:{log:{'auth.log':'Dec 06 10:02 sshd: Failed password for root from 10.0.0.5'}}};
+const MAN={ls:'ls [-a] [path] — list directory. -a shows hidden entries.',cd:'cd [path] — change directory.',cat:'cat file — print a file.',pwd:'pwd — print working directory.',mkdir:'mkdir dir — create a directory.',touch:'touch file — create an empty file.',echo:'echo text — print text.',whoami:'whoami — print current user.',uname:'uname [-a] — system information.',date:'date — current date and time.',history:'history — commands entered this session.',clear:'clear — clear the screen.',help:'help — list commands.',man:'man cmd — show a short manual.'};
+function mountTerm(h){
+ const fs=JSON.parse(JSON.stringify(FS0));let cwd='/home/student',hist=[],hi=0;
+ h.className='term';h.innerHTML='<div class="tbar">SIMULATOR — a safe in-browser practice shell. Nothing here touches a real system.</div><div class="tout"></div><div class="tin"><span class="ps"></span><input autocomplete="off" spellcheck="false" aria-label="Terminal input"></div>';
+ const out=h.querySelector('.tout'),inp=h.querySelector('input'),ps=h.querySelector('.ps');
+ const P=()=>ps.textContent='student@arena-lab:'+(cwd=='/home/student'?'~':cwd)+'$';
+ const pr=(t,c)=>{const d=document.createElement('div');d.textContent=t;if(c)d.className=c;out.append(d);out.scrollTop=1e9};
+ const rs=p=>{const st=[];(p[0]=='/'?p:cwd+'/'+p).split('/').forEach(s=>{if(!s||s=='.')return;s=='..'?st.pop():st.push(s)});return st};
+ const nd=st=>{let n=fs;for(const s of st){if(n&&typeof n=='object'&&s in n)n=n[s];else return}return n};
+ function run(line){const[c,...a]=line.split(/\s+/),ar=a.filter(x=>x[0]!='-'),fl=a.filter(x=>x[0]=='-').join('');
+  switch(c){
+   case'help':return'Commands: help clear pwd ls whoami date uname echo cat mkdir touch cd history man';
+   case'pwd':return cwd;case'whoami':return'student';case'date':return new Date().toString();
+   case'uname':return a.includes('-a')?'Linux arena-lab 5.15.0-sim #1 SMP x86_64 GNU/Linux (simulated)':'Linux';
+   case'echo':return a.join(' ');
+   case'clear':out.innerHTML='';return null;
+   case'history':return hist.map((x,i)=>' '+(i+1)+'  '+x).join('\n');
+   case'man':return ar[0]?(MAN[ar[0]]||'No manual entry for '+ar[0]):'What manual page do you want? Try: man ls';
+   case'ls':{const n=nd(rs(ar[0]||'.'));if(n===undefined)return'ls: cannot access: No such file or directory';if(typeof n=='string')return ar[0];return Object.keys(n).filter(k=>fl.includes('a')||k[0]!='.').map(k=>typeof n[k]=='object'?k+'/':k).join('  ')}
+   case'cd':{const st=rs(ar[0]||'/home/student'),n=nd(st);if(n===undefined)return'cd: no such file or directory';if(typeof n=='string')return'cd: not a directory';cwd='/'+st.join('/');P();return null}
+   case'cat':if(!ar.length)return'cat: missing file';return ar.map(f=>{const n=nd(rs(f));return n===undefined?'cat: '+f+': No such file or directory':typeof n=='object'?'cat: '+f+': Is a directory':n}).join('\n');
+   case'mkdir':case'touch':{if(!ar[0])return c+': missing operand';const st=rs(ar[0]),par=nd(st.slice(0,-1));if(!par||typeof par!='object')return c+': cannot create: No such directory';const k=st[st.length-1];if(c=='mkdir'){if(k in par)return'mkdir: already exists';par[k]={}}else if(!(k in par))par[k]='';return null}
+   default:return c+': command not found (this is a simulated shell — try help)'}}
+ inp.addEventListener('keydown',e=>{
+  if(e.key=='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault()}
+  if(e.key=='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||''}
+  if(e.key!='Enter')return;const line=inp.value.trim();inp.value='';pr(ps.textContent+' '+line,'cm');if(!line)return;
+  hist.push(line);hi=hist.length;const r=run(line);if(r!==null&&r!=='')pr(r);me.cmds=(me.cmds||0)+1});
+ h.addEventListener('click',()=>inp.focus());P();pr('Arena Lab shell (simulated). Type "help" to begin.')}
+
+/* ===== views ===== */
+const V=$('#view'),prog=p=>p.L.filter((_,i)=>me.done.includes(rid(p,i))).length;
+const views={};let R={};
+function head(){$('#hx').textContent='Lv '+lvl(me.xp)+' · '+me.xp+' XP · 🔥'+me.streak;$('#hav').innerHTML=me.avatar?`<img class="av" src="${esc(me.avatar)}" alt="Your avatar">`:`<span class="av">${esc(me.name[0]||'?').toUpperCase()}</span>`}
+const NAV=[['dash','◈','Dashboard'],['paths','▤','Learning Paths'],['ctf','⚑','CTF Arena'],['term','⌨','Terminal Lab'],['tutor','✦','AI Tutor'],['comm','☰','Community'],['board','★','Leaderboard'],['plans','◆','Plans'],['profile','☺','Profile']];
+function nav(){const v=(location.hash.split('/')[1]||'dash');$('#nav').innerHTML=NAV.concat(me.role=='admin'?[['admin','⚙','Admin']]:[]).map(([k,i,t])=>`<a href="#/${k}" class="${v==k||(k=='paths'&&['path','room'].includes(v))?'on':''}"><span>${i}</span>${t}</a>`).join('');$('#side').classList.remove('open')}
+async function render(){if(!me)return;nav();$('#bellp').style.display='none';V.innerHTML='<span class="spin"></span>';const[,v,a]=location.hash.split('/');try{await(views[v||'dash']||views.dash)(a)}catch(e){V.innerHTML=`<div class="card"><h3>Something went wrong</h3><p class="err">${esc(e.message)}</p><a class="btn" href="#/dash">Back to dashboard</a></div>`}scrollTo(0,0)}
+const firstOpen=()=>{for(const p of PATHS){if(p.pro&&!isPro())continue;for(let i=0;i<p.L.length;i++)if(!me.done.includes(rid(p,i)))return[p,i]}};
+const lbRows=us=>[...us].sort((a,b)=>b.xp-a.xp);
+
+views.dash=async()=>{
+ const us=lbRows(await db.users()),rank=Math.max(1,us.findIndex(u=>u.id==uid)+1),an=(await db.list('announcements')).sort((a,b)=>b.t-a.t).slice(0,3),f=firstOpen();
+ const d=[...Array(7)].map((_,i)=>{const k=ago(6-i);return[k.slice(5),me.log.filter(l=>new Date(l.t).toISOString().slice(0,10)==k).reduce((s,l)=>s+l.xp,0)]}),mx=Math.max(1,...d.map(x=>x[1]));
+ V.innerHTML=`<h1>Welcome back, ${esc(me.name)}</h1>${an.map(a=>`<div class="banner">📣 <b>${esc(a.title)}</b> — ${esc(a.body)}</div>`).join('')}
+ <div class="grid"><div class="card stat"><span class="mu">XP</span><b>${me.xp}</b><div class="bar"><i style="width:${(me.xp%200)/2}%"></i></div><span class="mu">Level ${lvl(me.xp)} · ${200-me.xp%200} XP to next</span></div>
+ <div class="card stat"><span class="mu">Streak</span><b>🔥 ${me.streak} day${me.streak==1?'':'s'}</b></div><div class="card stat"><span class="mu">Rank</span><b>#${rank}</b><span class="mu">of ${us.length}</span></div>
+ <div class="card stat"><span class="mu">Rooms completed</span><b>${me.done.length}</b><span class="mu">${me.ch.length} flags captured</span></div></div>
+ <h2 class="sec">Continue learning</h2>${f?`<a class="card" href="#/room/${f[0].id}/${f[1]}"><span class="tag">${f[0].t}</span><h3>${esc(f[0].L[f[1]].t)}</h3><span class="mu">+${XPL} XP</span></a>`:'<div class="card">You finished every available room. Check the CTF Arena next.</div>'}
+ <h2 class="sec">Recommended</h2><div class="grid">${PATHS.filter(p=>prog(p)==0&&(!p.pro||isPro())).slice(0,3).map(p=>`<a class="card" href="#/path/${p.id}"><h3>${p.i} ${p.t}</h3><span class="mu">${p.d}</span></a>`).join('')||'<div class="card mu">You have started every path.</div>'}</div>
+ <h2 class="sec">XP this week</h2><div class="card"><div class="days">${d.map(([k,v])=>`<div><i style="height:${v/mx*70}px" title="${v} XP"></i>${k}</div>`).join('')}</div></div>
+ <h2 class="sec">Recent activity</h2><div class="card">${me.log.slice(0,6).map(l=>`<div class="row"><span class="ok">+${l.xp}</span> ${esc(l.txt)} <span class="mu">${new Date(l.t).toLocaleDateString()}</span></div>`).join('')||'<span class="mu">No activity yet. Complete your first room.</span>'}</div>
+ <h2 class="sec">Top players</h2>${boardTable(us.slice(0,5))}`};
+const boardTable=(us,k='xp')=>`<div class="card" style="overflow:auto"><table><tr><th>#</th><th>Player</th><th>${k=='xp'?'XP':'CTF points'}</th></tr>${us.map((u,i)=>`<tr><td>${i+1}</td><td>${esc(u.name)}${u.id==uid?' (you)':''}</td><td class="ok">${u[k]||0}</td></tr>`).join('')}</table></div>`;
+views.board=async()=>{const us=await db.users();V.innerHTML=`<h1>Global leaderboard</h1>${LIVE?'':'<div class="banner">Demo mode: only your local profile appears. Configure Firebase to see other players.</div>'}${boardTable(lbRows(us).slice(0,50))}`};
+
+views.paths=()=>{V.innerHTML=`<h1>Learning paths</h1><div class="grid">${PATHS.map(p=>{const n=prog(p),lk=p.pro&&!isPro();return`<a class="card ${lk?'lock':''}" href="#/${lk?'plans':'path/'+p.id}"><h3>${p.i} ${p.t} ${lk?'🔒 Pro':''}</h3><span class="mu">${p.d}</span><div class="bar"><i style="width:${n/p.L.length*100}%"></i></div><span class="mu">${n}/${p.L.length} rooms</span></a>`}).join('')}</div>`};
+views.path=id=>{const p=PATHS.find(x=>x.id==id);if(!p)return location.hash='#/paths';V.innerHTML=`<a href="#/paths">← All paths</a><h1>${p.i} ${p.t}</h1><p class="mu">${p.d}</p>${p.L.map((l,i)=>`<a class="card post" href="#/room/${p.id}/${i}"><h3>${esc(l.t)} ${me.done.includes(rid(p,i))?'<span class="ok">✔ Completed</span>':''}</h3><span class="mu">${l.obj.join(' · ')}</span></a>`).join('')}`};
+views.room=(id,i)=>{const[pid,idx]=location.hash.split('/').slice(2),p=PATHS.find(x=>x.id==pid),l=p?.L[+idx];if(!l)return location.hash='#/paths';if(p.pro&&!isPro())return location.hash='#/plans';
+ const k=rid(p,+idx),done=me.done.includes(k);R={ans:done,quiz:done};
+ V.innerHTML=`<a href="#/path/${p.id}">← ${p.t}</a><h1>${esc(l.t)} ${done?'<span class="ok">✔</span>':''}</h1><span class="tag Beginner">Beginner</span> <span class="tag">+${XPL} XP</span>
+ <h3 class="sec">Objectives</h3><ul>${l.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul><div class="card"><p>${esc(l.body)}</p><pre>${esc(l.ex)}</pre></div>
+ <h3 class="sec">Practice terminal</h3><div id="rt"></div>
+ <h3 class="sec">Task</h3><div class="card"><p>${esc(l.q)}</p><form data-f="ans" data-k="${k}" class="row"><input name="a" placeholder="Your answer" required maxlength="80" style="flex:1"><button class="btn">Submit answer</button></form><p class="err" id="am"></p><button class="btn o s" data-a="hint" data-h="${esc(l.h)}">Show hint</button> <span id="hint" class="mu"></span></div>
+ <h3 class="sec">Quick quiz</h3><div class="card"><form data-f="quiz" data-k="${k}"><p>${esc(l.z[0])}</p>${l.z[1].map((o,j)=>`<label><input type="radio" name="z" value="${j}" style="width:auto"> ${esc(o)}</label>`).join('')}<br><button class="btn">Check quiz</button> <span class="err" id="qm"></span></form></div>
+ <div class="row sec">${+idx+1<p.L.length?`<a class="btn o" href="#/room/${p.id}/${+idx+1}">Next room</a>`:`<a class="btn o" href="#/paths">All paths</a>`}</div>`;mountTerm($('#rt'))};
+async function finish(k,form){if(R.ans&&R.quiz&&!me.done.includes(k)){me.done.push(k);await award(XPL,'Completed room: '+form,0);$('h1').insertAdjacentHTML('beforeend',' <span class="ok">✔</span>')}}
+
+views.ctf=async()=>{const cu=(await db.list('challenges')),all=CH0.concat(cu.map(c=>({...c,custom:1}))),us=await db.users();
+ V.innerHTML=`<h1>CTF Arena</h1><p class="mu">Legal practice challenges. Flags look like <code>CTF{...}</code>. Use the <a href="#/term">Terminal Lab</a> for file challenges.</p>
+ <div class="grid">${all.map(c=>`<details class="card h"><summary><b>${esc(c.t)}</b> <span class="tag ${c.l}">${c.l}</span> <span class="ok">${me.ch.includes(c.id)?'✔ Solved':'+'+c.xp+' XP'}</span></summary><p>${esc(c.d)}</p><p class="mu">Objective: ${c.custom?'Capture the flag.':'Find and submit the flag.'}</p>
+ <button class="btn o s" data-a="hint" data-h="${esc(c.hint||'No hint provided.')}">Hint</button> <span class="hintx mu"></span>
+ <form data-f="flag" data-id="${esc(c.id)}" data-h="${esc(c.h)}" data-xp="${c.xp}" data-t="${esc(c.t)}" class="row"><input name="f" placeholder="CTF{...}" required maxlength="120" style="flex:1"><button class="btn s">Submit flag</button></form><span class="err"></span></details>`).join('')}</div>
+ <h2 class="sec">Challenge scoreboard</h2>${boardTable([...us].sort((a,b)=>(b.cxp||0)-(a.cxp||0)).slice(0,20),'cxp')}
+ <p class="mu">Note: flags are compared as SHA-256 hashes in your browser. That keeps them out of the page source, but a determined user can still bypass client checks. For ranked competitions, validate flags in a Cloud Function (see README).</p>`};
+
+views.term=()=>{V.innerHTML='<h1>Terminal Lab</h1><div class="banner">This is a simulator running in your browser, not a real shell. It cannot reach real devices or networks.</div><p>Try: <code>ls -a</code>, <code>cat notes.txt</code>, <code>cd /etc</code>, <code>man ls</code>. Practice objectives: find the flags for challenges c1 and c4.</p><div id="rt"></div>';mountTerm($('#rt'))};
+
+const KB=[[/\bls\b/,'`ls` lists a directory. Add -a to include hidden files (names starting with a dot).'],[/\bcd\b/,'`cd path` changes directory; `cd ..` goes up one level; `cd` alone returns home.'],[/\bcat\b/,'`cat file` prints a file. It is your first move on most file-based CTF challenges.'],[/chmod|permission/,'Permissions are read(4), write(2), execute(1) for user, group and others. chmod 640 file = rw- r-- ---.'],[/port|443|80\b/,'Ports identify services: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS.'],[/dns/,'DNS translates names into IP addresses. Attackers abuse it for spoofing and tunnelling; defenders log it.'],[/sql|inject/,'Injection mixes untrusted input into a query. Fix it with parameterised queries, not blacklists.'],[/xss|script/,'XSS runs attacker script in a victim’s browser. Defend by escaping output and using a Content-Security-Policy.'],[/hash|sha|md5/,'A hash is a one-way fingerprint. Same input → same output; SHA-256 is used for integrity, and salted slow hashes for passwords.'],[/base64|rot13|xor|encod/,'Encodings are reversible and not encryption. Base64 ends with = padding; ROT13 shifts letters by 13; XOR with a repeated key is reversible.'],[/flag|hint|stuck|ctf/,'Hint approach: read the description twice, list what is given (file, text, string), identify the encoding or location, then use the matching tool. Open the challenge’s Hint button too.']];
+views.tutor=()=>{V.innerHTML=`<h1>AI Cyber Tutor</h1><div class="banner">${AI_ENDPOINT?'Connected to your AI backend.':'DEMO MODE — no AI backend is configured. Answers come from a small built-in knowledge base, not a live model. See README to connect a real one.'}</div>
+ <div class="card"><div class="chat" id="chat"><div class="m a">Ask me about Linux commands, networking, web security or CTF hints.</div></div><form data-f="tutor" class="row" style="margin-top:10px"><input name="q" placeholder="e.g. What does ls -a do?" required maxlength="300" style="flex:1"><button class="btn">Ask</button></form></div>`};
+views.tutor.ask=async q=>{if(AI_ENDPOINT){const t=LIVE?await auth.currentUser.getIdToken():'';const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({question:q})});if(!r.ok)throw Error('AI backend returned '+r.status);return(await r.json()).answer}
+ const m=KB.find(([re])=>re.test(q.toLowerCase()));return m?m[1]:'Demo mode has no answer for that. Try keywords like ls, cat, chmod, ports, DNS, SQL injection, XSS, hash or "ctf hint".'};
+
+views.comm=async()=>{const[ps,an]=await Promise.all([db.list('posts'),db.list('announcements')]);ps.sort((a,b)=>b.t-a.t);
+ V.innerHTML=`<h1>Community</h1>${an.sort((a,b)=>b.t-a.t).slice(0,3).map(a=>`<div class="banner">📣 <b>${esc(a.title)}</b> — ${esc(a.body)}</div>`).join('')}
+ ${LIVE?'':'<div class="banner">Demo mode: posts are stored only in this browser.</div>'}
+ <div class="card"><form data-f="post"><input name="t" placeholder="Title" required minlength="3" maxlength="100"><label>Message</label><textarea name="b" rows="3" required minlength="3" maxlength="1500"></textarea><br><button class="btn">Post</button> <span class="err"></span></form></div>
+ ${ps.map(p=>{const cs=p.comments||[],mine=p.uid==uid||me.role=='admin';return`<div class="card post"><b>${esc(p.title)}</b> <span class="mu">by ${esc(p.name)} · ${new Date(p.t).toLocaleDateString()}</span><p>${esc(p.body)}</p>
+ <div class="row"><button class="btn o s" data-a="like" data-id="${p.id}">${(p.likes||[]).includes(uid)?'♥':'♡'} ${(p.likes||[]).length}</button><button class="btn o s" data-a="report" data-id="${p.id}">Report</button>${mine?`<button class="btn d s" data-a="delpost" data-id="${p.id}">Delete</button>`:''}</div>
+ ${cs.map((c,i)=>`<div class="${c.p>=0?'rep':''}" style="margin-top:8px"><b>${esc(c.name)}</b> <span class="mu">${esc(c.text)}</span> <a href="#" data-a="reply" data-id="${p.id}" data-p="${i}">reply</a></div>`).join('')}
+ <form data-f="comment" data-id="${p.id}" class="row" style="margin-top:8px"><input name="c" placeholder="Write a comment" required maxlength="400" style="flex:1"><button class="btn s">Comment</button></form></div>`}).join('')||'<div class="card mu">No posts yet. Start the first discussion.</div>'}`};
+
+views.plans=()=>{const p=isPro();V.innerHTML=`<h1>Plans</h1><div class="banner">Demo only. No payment is processed and no card is collected. Real billing needs a secure payment backend.</div><div class="grid">
+ <div class="card"><h2>Free</h2><b class="ok" style="font-size:24px">0 DH</b><ul><li>7 learning paths</li><li>CTF Arena</li><li>Terminal Lab</li><li>Community</li></ul><span class="tag">${p?'':'Current plan'}</span></div>
+ <div class="card" style="border-color:var(--g)"><h2>Pro</h2><b class="ok" style="font-size:24px">20 DH / month</b><ul><li>Everything in Free</li><li>🔒 Digital Forensics path</li><li>🔒 Cryptography Basics path</li></ul><button class="btn" data-a="pro">${p?'Switch back to Free (demo)':'Try Pro (demo)'}</button></div></div>`};
+
+views.profile=()=>{V.innerHTML=`<h1>Profile</h1><div class="grid"><div class="card"><div class="row"><span id="pav"></span><div><b>${esc(me.name)}</b><br><span class="mu">Level ${lvl(me.xp)} · ${me.role}</span></div></div>
+ <form data-f="prof"><label>Username (3–20 chars)</label><input name="n" value="${esc(me.name)}" required minlength="3" maxlength="20"><label>Bio</label><textarea name="b" rows="3" maxlength="200">${esc(me.bio)}</textarea><label>Avatar (image, resized to 96px)</label><input type="file" name="f" accept="image/*"><br><button class="btn">Save profile</button> <span class="err"></span></form></div>
+ <div class="card"><h3>Achievements</h3>${BADGES.map(([id,n])=>`<div class="${me.badges.includes(id)?'ok':'mu'}">${me.badges.includes(id)?'':'🔒 '}${n}</div>`).join('')}<h3 class="sec">Account</h3>${LIVE?'<button class="btn o s" data-a="reset">Email me a password reset</button> ':''}<button class="btn d s" data-a="logout">Log out</button></div></div>`;$('#pav').innerHTML=$('#hav').innerHTML};
+
+views.admin=async(tab)=>{if(me.role!='admin'){V.innerHTML='<div class="card">Admins only.</div>';return}tab=tab||'ann';
+ const T=[['ann','Announcements'],['chal','Challenges'],['rep','Reports'],['usr','Users']];let h=`<h1>Admin panel</h1>${LIVE?'<p class="mu">Every write below is enforced by Firestore rules on the server.</p>':'<div class="banner">Demo mode: you are a local admin. In production, roles are enforced by Firestore rules.</div>'}<div class="tabs">${T.map(([k,n])=>`<a href="#/admin/${k}"><button class="${tab==k?'on':''}">${n}</button></a>`).join('')}</div>`;
+ if(tab=='ann'){const a=await db.list('announcements');h+=`<form data-f="ann" class="card"><input name="t" placeholder="Title" required maxlength="80"><label>Message</label><textarea name="b" required maxlength="300"></textarea><br><button class="btn">Publish announcement</button></form>${a.map(x=>`<div class="card post row"><b>${esc(x.title)}</b><span class="mu" style="flex:1">${esc(x.body)}</span><button class="btn d s" data-a="del" data-c="announcements" data-id="${x.id}">Delete</button></div>`).join('')}`}
+ if(tab=='chal'){const c=await db.list('challenges');h+=`<form data-f="chal" class="card"><input name="t" placeholder="Title" required maxlength="60"><label>Difficulty</label><select name="l"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><label>Description</label><textarea name="d" required maxlength="400"></textarea><label>Hint</label><input name="hint" maxlength="200"><label>XP (10–500)</label><input name="xp" type="number" min="10" max="500" value="100" required><label>Flag (stored only as a SHA-256 hash)</label><input name="fl" required maxlength="100" placeholder="CTF{...}"><br><button class="btn">Add challenge</button></form>${c.map(x=>`<div class="card post row"><b>${esc(x.t)}</b><span class="mu" style="flex:1">${x.l} · ${x.xp} XP</span><button class="btn d s" data-a="del" data-c="challenges" data-id="${x.id}">Delete</button></div>`).join('')}<p class="mu">Built-in lessons are defined in the app source; edit PATHS in index.html to add lessons.</p>`}
+ if(tab=='rep'){const r=await db.list('reports');h+=r.map(x=>`<div class="card post"><b>Reported post</b> <span class="mu">${esc(x.title||x.postId)} — reason: ${esc(x.reason)}</span><div class="row"><button class="btn d s" data-a="delrep" data-id="${x.id}" data-p="${x.postId}">Delete post</button><button class="btn o s" data-a="del" data-c="reports" data-id="${x.id}">Dismiss</button></div></div>`).join('')||'<div class="card mu">No open reports.</div>'}
+ if(tab=='usr'){const u=await db.users();h+=`<div class="card" style="overflow:auto"><table><tr><th>User</th><th>XP</th><th>Role</th></tr>${u.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.xp}</td><td><select data-a="role" data-id="${x.id}" ${x.id==uid?'disabled':''}><option ${x.role=='user'?'selected':''}>user</option><option ${x.role=='admin'?'selected':''}>admin</option></select></td></tr>`).join('')}</table></div>`}
+ V.innerHTML=h};
+
+/* ===== actions & forms ===== */
+const A={
+ menu:()=>$('#side').classList.toggle('open'),
+ bell:()=>{const b=$('#bellp');b.innerHTML='<b>Recent activity</b>'+(me.log.slice(0,5).map(l=>`<div class="mu">+${l.xp} XP — ${esc(l.txt)}</div>`).join('')||'<div class="mu">Nothing yet.</div>');b.style.display=b.style.display=='block'?'none':'block'},
+ hint:(d,b)=>{(b.parentElement.querySelector('#hint,.hintx')).textContent='💡 '+d.h},
+ logout:async()=>{if(LIVE)await signOut(auth);else{localStorage.removeItem('ca_session');me=null;leave()}},
+ reset:async()=>{try{await sendPasswordResetEmail(auth,auth.currentUser.email);toast('Reset email sent')}catch(e){toast(e.message,1)}},
+ pro:()=>{S('pro',!isPro());render();toast(isPro()?'Pro demo unlocked (no payment taken)':'Back on Free')},
+ like:async d=>{const p=(await db.list('posts')).find(x=>x.id==d.id),l=p.likes||[];await db.upd('posts',d.id,{likes:l.includes(uid)?l.filter(x=>x!=uid):[...l,uid]});render()},
+ delpost:async d=>{if(!confirm('Delete this post?'))return;await db.del('posts',d.id);render()},
+ report:async d=>{const r=prompt('Why are you reporting this post? (max 200 chars)');if(!r)return;const p=(await db.list('posts')).find(x=>x.id==d.id);await db.add('reports',{postId:d.id,title:p?.title||'',reason:r.slice(0,200),reporter:uid,t:Date.now()});toast('Report sent to moderators')},
+ reply:async(d,b,e)=>{e.preventDefault();const t=prompt('Your reply');if(!t)return;const p=(await db.list('posts')).find(x=>x.id==d.id);await db.upd('posts',d.id,{comments:[...(p.comments||[]),{uid,name:me.name,text:t.slice(0,400),p:+d.p}]});render()},
+ del:async d=>{await db.del(d.c,d.id);render()},
+ delrep:async d=>{await db.del('posts',d.p).catch(()=>0);await db.del('reports',d.id);render()},
+ role:async(d,b)=>{await db.upd('users',d.id,{role:b.value});toast('Role updated')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&b.tagName!='SELECT'){try{Promise.resolve(A[b.dataset.a]?.(b.dataset,b,e)).catch(x=>toast(x.message,1))}catch(x){toast(x.message,1)}}});
+document.addEventListener('change',e=>{if(e.target.matches('select[data-a]'))A[e.target.dataset.a](e.target.dataset,e.target).catch(x=>toast(x.message,1))});
+const resize=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,96,96);ok(c.toDataURL('image/jpeg',.8))};i.onerror=()=>no(Error('Not a valid image'));i.src=r.result};r.onerror=()=>no(Error('Could not read file'));r.readAsDataURL(f)});
+const F={
+ async ans(f){const l=PATHS.find(p=>p.id==f.dataset.k.split('-')[0]),ls=l.L[+f.dataset.k.split('-')[1]],v=f.a.value.trim().toLowerCase();
+  if(ls.a.includes(v)){R.ans=true;$('#am').style.color='var(--g)';$('#am').textContent='Correct!';await finish(f.dataset.k,ls.t)}else{$('#am').style.color='';$('#am').textContent='Not quite. Use the terminal and the hint.'}},
+ async quiz(f){const[pid,ix]=f.dataset.k.split('-'),ls=PATHS.find(p=>p.id==pid).L[+ix],v=f.querySelector('input:checked');if(!v){$('#qm').textContent='Pick an answer first.';return}
+  if(+v.value==ls.z[2]){R.quiz=true;$('#qm').style.color='var(--g)';$('#qm').textContent='Correct!';await finish(f.dataset.k,ls.t)}else{$('#qm').style.color='';$('#qm').textContent='Try again.'}},
+ async flag(f){const er=f.nextElementSibling,id=f.dataset.id;if(me.ch.includes(id)){er.textContent='Already solved.';return}
+  if(await sha(f.f.value.trim())===f.dataset.h){me.ch.push(id);er.textContent='';f.closest('details').querySelector('.ok').textContent='✔ Solved';await award(+f.dataset.xp,'Captured flag: '+f.dataset.t,1)}else er.textContent='Incorrect flag. Check the format and try again.'},
+ async tutor(f){const q=f.q.value.trim(),c=$('#chat');f.q.value='';c.insertAdjacentHTML('beforeend',`<div class="m u">${esc(q)}</div>`);const w=document.createElement('div');w.className='m a';w.innerHTML='<span class="spin"></span>';c.append(w);
+  try{w.textContent=await views.tutor.ask(q)}catch(e){w.textContent='Error: '+e.message}c.scrollTop=1e9},
+ async post(f){await db.add('posts',{uid,name:me.name,title:f.t.value.trim(),body:f.b.value.trim(),t:Date.now(),likes:[],comments:[]});toast('Posted');render()},
+ async comment(f){const p=(await db.list('posts')).find(x=>x.id==f.dataset.id);await db.upd('posts',f.dataset.id,{comments:[...(p.comments||[]),{uid,name:me.name,text:f.c.value.trim(),p:-1}]});render()},
+ async prof(f){const er=f.querySelector('.err');try{me.name=f.n.value.trim();me.bio=f.b.value.trim();if(f.f.files[0])me.avatar=await resize(f.f.files[0]);await saveMe();head();toast('Profile saved');render()}catch(e){er.textContent=e.message}},
+ async ann(f){await db.add('announcements',{title:f.t.value.trim(),body:f.b.value.trim(),t:Date.now()});toast('Published');render()},
+ async chal(f){await db.add('challenges',{t:f.t.value.trim(),l:f.l.value,d:f.d.value.trim(),hint:f.hint.value.trim(),xp:Math.min(500,Math.max(10,+f.xp.value)),h:await sha(f.fl.value.trim())});toast('Challenge added');render()},
+ async demo(f){const n=f.n.value.trim();S('session',n);enter('local',n)},
+ async auth(f){const er=$('#aerr'),m=f.dataset.m;er.textContent='';
+  const em=f.email.value.trim(),pw=f.pw.value;if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address.';return}if(pw.length<8){er.textContent='Password must be at least 8 characters.';return}
+  if(m=='reg'){const n=f.n.value.trim();if(n.length<3||n.length>20){er.textContent='Username must be 3–20 characters.';return}pendingName=n}
+  try{m=='reg'?await createUserWithEmailAndPassword(auth,em,pw):await signInWithEmailAndPassword(auth,em,pw)}catch(e){er.textContent=e.code?.replace('auth/','').replace(/-/g,' ')||e.message}}};
+document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const b=f.querySelector('button.btn:not([type=button])');if(b)b.disabled=true;
+ try{await F[f.dataset.f](f);if(['post','comment','ann','chal'].includes(f.dataset.f))0}catch(x){toast(x.message||'Something went wrong',1)}finally{if(b)b.disabled=false}});
+
+/* ===== auth screens ===== */
+function authUI(m='in'){const b=$('#authBody');
+ if(!LIVE){b.innerHTML=`<div class="banner">Firebase is not configured, so the app runs in <b>local demo mode</b>: progress is saved only in this browser. Follow the README to enable accounts.</div><form data-f="demo"><label>Choose a username (3–20 chars)</label><input name="n" required minlength="3" maxlength="20"><br><button class="btn">Start in demo mode</button></form>`;return}
+ b.innerHTML=`<div class="tabs"><button class="${m=='in'?'on':''}" id="t1">Log in</button><button class="${m=='reg'?'on':''}" id="t2">Register</button></div><form data-f="auth" data-m="${m}">${m=='reg'?'<label>Username</label><input name="n" minlength="3" maxlength="20" required>':''}<label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (8+ characters)</label><input name="pw" type="password" required minlength="8" autocomplete="${m=='reg'?'new':'current'}-password"><p class="err" id="aerr"></p><button class="btn" style="width:100%">${m=='reg'?'Create account':'Log in'}</button></form><br><button class="btn o" style="width:100%" id="gg">Continue with Google</button>`;
+ $('#t1').onclick=()=>authUI('in');$('#t2').onclick=()=>authUI('reg');$('#gg').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$('#aerr').textContent=e.code?.replace('auth/','').replace(/-/g,' ')||e.message}}}
+function leave(){me=null;uid=null;$('#app').hidden=true;$('#auth').hidden=false;authUI()}
+async function enter(id,name){uid=id;$('#auth').hidden=true;$('#app').hidden=false;V.innerHTML='<span class="spin"></span>';
+ try{const base={name:pendingName||name||'Player',bio:'',avatar:'',xp:0,cxp:0,done:[],ch:[],badges:[],streak:0,last:'',role:LIVE?'user':'admin',log:[],cmds:0};
+  if(LIVE){const s=await getDoc(doc(fs,'users',id));if(s.exists())me={...base,...s.data()};else{me=base;await setDoc(doc(fs,'users',id),{...base,role:'user'})}}else me={...base,...(L('me')||{}),name:L('me')?.name||name};
+  pendingName='';head();if(!location.hash)location.hash='#/dash';render()}catch(e){toast('Could not load your profile: '+e.message,1);leave()}}
+addEventListener('hashchange',render);
+if(LIVE)onAuthStateChanged(auth,u=>u?enter(u.uid,u.displayName||u.email.split('@')[0]):leave());else{const s=L('session');s?enter('local',s):leave()}
+</script></body></html>
