@@ -4,512 +4,567 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CYBER ARENA PRO</title>
+<meta name="theme-color" content="#080d18">
+<title>CYBER ARENA ULTIMATE</title>
 <style>
 :root{
- --bg:#0b1020;--side:#111a2b;--panel:#17243a;
- --line:#293b54;--green:#25dfa8;--text:#edf4ff;
- --muted:#9aacc4;--blue:#5d9cff;
+--bg:#080d18;--panel:#101a2b;--panel2:#14243a;--line:#273c59;
+--text:#edf5ff;--muted:#91a5c0;--blue:#38bdf8;--green:#35e6a1;
+--purple:#a78bfa;--red:#fb7185;--gold:#facc15
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{height:68px;background:var(--side);border-bottom:1px solid var(--line);
-display:flex;justify-content:space-between;align-items:center;padding:0 22px;
-position:sticky;top:0;z-index:5}
-.logo{font-size:21px;font-weight:900;color:var(--green)}
-.logo span{color:white}
-.account{display:flex;align-items:center;gap:10px}
-.btn{border:0;border-radius:7px;padding:11px 15px;
-background:var(--green);color:#07150f;font-weight:bold}
-.btn.secondary{background:#2a3c56;color:white}
-.btn.red{background:#57313b;color:white}
-.layout{display:flex;min-height:calc(100vh - 68px)}
-aside{width:225px;background:var(--side);border-right:1px solid var(--line);
-padding:18px 11px;flex-shrink:0}
-.navtitle{color:#7186a2;font-size:10px;letter-spacing:2px;padding:17px 10px 7px}
-.nav{display:block;width:100%;border:0;background:transparent;color:var(--muted);
-padding:12px;border-radius:7px;text-align:left;margin:2px 0}
-.nav:hover,.nav.active{background:#20334b;color:var(--green)}
-main{padding:28px;width:100%;max-width:1450px;margin:auto}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#0b1322;border-right:1px solid var(--line);padding:18px 13px;overflow:auto;z-index:5}
+.logo{font-size:21px;font-weight:900;padding:12px 8px 25px;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.navlabel{font-size:10px;color:#657b98;letter-spacing:2px;font-weight:bold;margin:18px 10px 7px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:none;color:#aebed3;text-align:left;margin:3px 0}
+.nav button:hover,.nav button.active{background:#172a44;color:white}
+.nav button.active{border-left:3px solid var(--blue)}
+.main{margin-left:245px;min-height:100vh}
+.topbar{height:68px;background:#0b1322;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:4}
+.topright{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#263b59;display:inline-grid;place-items:center}
+.content{padding:27px;max-width:1500px;margin:auto}
 .page{display:none}.page.active{display:block}
-h1{font-size:28px;margin:0 0 8px}
-h2{font-size:19px;margin:0 0 13px}
-p{line-height:1.6}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);
-border-radius:12px;padding:19px;margin:15px 0}
-.stat strong{display:block;font-size:28px;color:var(--green);margin:9px 0}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;
-background:#0b1526;color:white;border:1px solid var(--line);border-radius:7px}
-textarea{min-height:90px}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;
-background:#203b50;color:#9cddff;font-size:11px}
-.progress{height:8px;background:#293b54;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;background:var(--green);width:0}
-.avatar{width:94px;height:94px;border-radius:50%;object-fit:cover;
-border:3px solid var(--green);background:#263b53}
-.profilehead{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.room{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-.room button{margin-top:auto}
-#chat{height:260px;overflow:auto;background:#0b1526;padding:12px;border-radius:8px}
-.msg{background:#20334b;padding:10px;border-radius:8px;margin:7px 0}
-#toast{display:none;position:fixed;bottom:20px;right:20px;
-background:#1d453b;padding:14px 18px;border-radius:8px;z-index:20}
+h1{font-size:29px;margin:0 0 8px}h2{font-size:19px;margin:8px 0 13px}h3{margin:8px 0}
+.sub,.muted{color:var(--muted)}.sub{margin:0 0 23px}.muted{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px;min-width:0}
+.stat{font-size:28px;font-weight:900;margin:10px 0}
+.blue{color:var(--blue)}.green{color:var(--green)}.purple{color:var(--purple)}.gold{color:var(--gold)}
+.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:#06111e;font-weight:800}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{background:#203651;color:#eaf5ff;border:1px solid #38516f}
+.btn.greenbtn{background:var(--green)}
+.btn.probtn{background:linear-gradient(100deg,#a78bfa,#38bdf8);color:#08101d}
+.btn.danger{background:#532638;color:#ffe0e7}
+.btn.small{padding:7px 10px;font-size:12px}
+input,textarea,select{width:100%;padding:12px;background:#091322;border:1px solid #344b68;border-radius:9px;color:white;margin:7px 0 13px}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;color:#b5c6dc}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag,.badge{display:inline-block;border:1px solid #38516d;padding:4px 9px;border-radius:20px;color:#b8dfff;font-size:11px}
+.progress{height:8px;background:#26364d;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green))}
+.room,.feature{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0}
+.room h3{margin-top:0}
+.terminal{background:#02070c;color:#75f2a6;border:1px solid #28523d;border-radius:12px;padding:15px;font-family:Consolas,monospace}
+.terminal input{background:#07120d;color:#75f2a6;border-color:#28523d;font-family:monospace}
+.output{white-space:pre-wrap;line-height:1.65;min-height:150px;overflow-wrap:anywhere}
+.price{font-size:36px;font-weight:900;margin:13px 0}
+.list{line-height:2;color:#c1cee0;padding-left:20px}
+.profilepic{width:88px;height:88px;border-radius:50%;object-fit:cover;background:#263b59}
+.toast{position:fixed;bottom:20px;right:20px;background:#183b4e;border:1px solid var(--blue);padding:13px 18px;border-radius:10px;display:none;z-index:20;max-width:90vw}
+footer{text-align:center;color:#71839d;font-size:12px;padding:25px}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:15;padding:15px}
+.modalbox{max-width:450px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-footer{text-align:center;padding:25px;color:#70829c}
-[hidden]{display:none!important}
-@media(max-width:760px){
- .layout{display:block}
- aside{width:100%;display:flex;overflow:auto;padding:7px;gap:4px}
- .navtitle{display:none}
- .nav{width:auto;white-space:nowrap;font-size:12px}
- main{padding:15px}
- header{padding:0 10px}
- .logo{font-size:16px}
+td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+@media(max-width:950px){
+.sidebar{width:68px;padding:12px 7px}.logo{font-size:0;padding:12px 4px}.logo span{font-size:17px}
+.nav button{font-size:0;justify-content:center;padding:12px 3px}.nav button b{font-size:18px}
+.navlabel{font-size:0}.main{margin-left:68px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media print{
- header,aside,footer,.no-print{display:none!important}
- body{background:white;color:black}
- .page{display:none!important}
- #cert{display:block!important}
+@media(max-width:560px){
+.content{padding:15px}.topbar{padding:0 12px}.grid,.grid2{grid-template-columns:1fr}
+h1{font-size:23px}.topbar .brandtext{display:none}
 }
 </style>
 </head>
 <body>
-
-<header>
+<div class="app">
+<aside class="sidebar">
  <div class="logo">CYBER <span>ARENA</span></div>
- <div class="account">
-  <span id="headerName" class="muted small">Guest</span>
-  <button class="btn" id="loginBtn">Google Sign in</button>
-  <button class="btn secondary" id="logoutBtn" hidden>Sign out</button>
+ <div class="navlabel">MAIN MENU</div>
+ <nav class="nav">
+  <button class="active" onclick="showPage('dashboard',this)"><b>▦</b> Dashboard</button>
+  <button onclick="showPage('academy',this)"><b>⌘</b> Academy</button>
+  <button onclick="showPage('roadmap',this)"><b>◇</b> Roadmap</button>
+  <button onclick="showPage('ctf',this)"><b>⚑</b> CTF Arena</button>
+  <button onclick="showPage('kali',this)"><b>⌁</b> Kali Lab</button>
+  <button onclick="showPage('ai',this)"><b>✧</b> AI Tutor</button>
+  <div class="navlabel">COMMUNITY</div>
+  <button onclick="showPage('community',this)"><b>◉</b> Community</button>
+  <button onclick="showPage('leaderboard',this)"><b>♛</b> Leaderboard</button>
+  <button onclick="showPage('profile',this)"><b>◌</b> My Profile</button>
+  <button onclick="showPage('achievements',this)"><b>🏆</b> Achievements</button>
+  <div class="navlabel">ACCOUNT</div>
+  <button onclick="showPage('plans',this)"><b>✦</b> Plans & PRO</button>
+  <button onclick="showPage('admin',this)"><b>⚙</b> Admin Panel</button>
+  <button onclick="showPage('settings',this)"><b>☷</b> Settings</button>
+ </nav>
+ <div class="card" style="padding:10px;margin-top:20px">
+  <div class="muted">YOUR MEMBERSHIP</div>
+  <b id="sidePlan">FREE</b>
+  <button class="btn probtn small" style="width:100%;margin-top:10px" onclick="showPage('plans')">Upgrade PRO</button>
+ </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div><b class="brandtext">CYBER ARENA</b> <span class="muted">/ Ultimate platform</span></div>
+ <div class="topright">
+  <span class="badge" id="planBadge">FREE PLAN</span>
+  <span id="topName">Guest</span>
+  <img id="topAvatar" class="avatar" alt="Profile">
+  <button class="btn secondary small" id="loginBtn" onclick="googleLogin()">Google Login</button>
+  <button class="btn secondary small hidden" id="logoutBtn" onclick="logout()">Logout</button>
  </div>
 </header>
 
-<div class="layout">
-<aside>
- <div class="navtitle">LEARNING</div>
- <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
- <button class="nav" data-page="paths">▤ Learning Paths</button>
- <button class="nav" data-page="rooms">▣ Training Rooms</button>
- <button class="nav" data-page="ctf">⚑ Daily CTF</button>
- <button class="nav" data-page="roadmap">◉ Roadmap</button>
- <div class="navtitle">TOOLS</div>
- <button class="nav" data-page="tutor">✦ AI Tutor</button>
- <button class="nav" data-page="kali">⌘ Kali Lab</button>
- <div class="navtitle">COMMUNITY</div>
- <button class="nav" data-page="community">◎ Community</button>
- <button class="nav" data-page="leaderboard">♛ Leaderboard</button>
- <button class="nav" data-page="profile">♙ My Profile</button>
- <button class="nav" data-page="cert">▧ Certificates</button>
- <button class="nav" data-page="settings">⚙ Settings</button>
-</aside>
+<div class="content">
 
-<main>
-
-<section class="page active" id="dashboard">
- <h1>Welcome to Cyber Arena</h1>
- <p class="muted">Your cybersecurity learning journey starts here.</p>
+<section id="dashboard" class="page active">
+ <h1>Welcome to CYBER ARENA <span class="blue">◆</span></h1>
+ <p class="sub">Your cybersecurity learning journey starts here.</p>
  <div class="grid">
-  <div class="card stat">EXPERIENCE<strong id="xp">0 XP</strong><span class="muted">Total XP</span></div>
-  <div class="card stat">LEVEL<strong id="level">1</strong><span class="muted">Your rank</span></div>
-  <div class="card stat">ROOMS<strong id="done">0</strong><span class="muted">Completed</span></div>
-  <div class="card stat">BADGES<strong id="badges">0</strong><span class="muted">Achievements</span></div>
+  <div class="card"><div class="muted">TOTAL XP</div><div class="stat blue" id="xpStat">0</div><div class="muted">Experience points</div></div>
+  <div class="card"><div class="muted">LEVEL</div><div class="stat green" id="levelStat">1</div><div class="muted">Your current level</div></div>
+  <div class="card"><div class="muted">COMPLETED</div><div class="stat purple" id="roomsStat">0</div><div class="muted">Lessons and challenges</div></div>
+  <div class="card"><div class="muted">BADGES</div><div class="stat gold" id="badgesStat">0</div><div class="muted">Achievements earned</div></div>
  </div>
  <div class="card">
-  <h2>Your Progress</h2>
-  <div class="progress"><span id="bar"></span></div>
-  <p id="progressText" class="muted">0% completed</p>
-  <button class="btn" data-go="paths">Continue Learning →</button>
+  <div class="row"><div><h2>Learning progress</h2><p class="muted">Progress to next level</p></div><b id="xpLabel">0 / 100 XP</b></div>
+  <div class="progress"><span id="xpBar"></span></div>
  </div>
- <div class="grid">
-  <div class="card"><h2>Daily CTF</h2><p class="muted">Try a new educational challenge.</p><button class="btn" data-go="ctf">Play Now</button></div>
-  <div class="card"><h2>Your Profile</h2><p class="muted">Customize your account and avatar.</p><button class="btn secondary" data-go="profile">Edit Profile</button></div>
- </div>
-</section>
-
-<section class="page" id="profile">
- <h1>My Profile</h1>
- <p class="muted">Customize your Cyber Arena identity.</p>
- <div class="card">
-  <div class="profilehead">
-   <img class="avatar" id="avatarPreview" alt="Profile picture">
-   <div>
-    <h2 id="profileHeading">Guest Player</h2>
-    <p class="muted" id="profileEmail">Not signed in</p>
-    <span class="tag" id="profileLevel">LEVEL 1</span>
-   </div>
+ <div class="grid2">
+  <div class="card">
+   <h2>Continue learning</h2>
+   <div class="room"><span class="tag">BEGINNER</span><h3>Linux Fundamentals</h3><p class="muted">Learn Linux concepts and commands.</p><button class="btn" onclick="showPage('academy')">Open Academy</button></div>
+   <div class="room"><span class="tag">PRACTICE</span><h3>CTF Arena</h3><p class="muted">Solve safe educational puzzles.</p><button class="btn secondary" onclick="showPage('ctf')">Start challenge</button></div>
+  </div>
+  <div class="card">
+   <h2>Daily mission</h2><p class="muted">Complete today's learning mission.</p>
+   <div class="stat green">+25 XP</div>
+   <button class="btn greenbtn" onclick="dailyMission()">Claim daily mission</button>
+   <p id="missionStatus" class="muted"></p>
   </div>
  </div>
- <div class="card">
-  <h2>Edit Your Profile</h2>
-  <label>Display name / Username</label>
-  <input id="displayName" maxlength="30" placeholder="Choose your username">
-  <label>About me</label>
-  <textarea id="bio" maxlength="160" placeholder="Tell the community about yourself..."></textarea>
-  <label>Profile picture</label>
-  <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
-  <p class="muted small">Choose a JPG, PNG or WebP image up to 2 MB.</p>
-  <button class="btn" id="saveProfile">Save Profile</button>
-  <p id="profileMessage" class="muted"></p>
- </div>
- <div class="card">
-  <h2>Achievements</h2>
-  <div class="grid" id="badgeList"></div>
- </div>
+ <div class="card"><h2>Recent activity</h2><div id="recentActivity" class="muted">No activity yet. Start a lesson!</div></div>
 </section>
 
-<section class="page" id="paths">
- <h1>Learning Paths</h1>
- <p class="muted">Structured cybersecurity education.</p>
+<section id="academy" class="page">
+ <h1>Cybersecurity Academy</h1><p class="sub">Learn security fundamentals step by step.</p>
  <div class="grid">
-  <div class="card"><span class="tag">BEGINNER</span><h2>Pre Security</h2><p class="muted">Computer and network basics.</p><button class="btn" data-go="rooms">Explore</button></div>
-  <div class="card"><span class="tag">BEGINNER</span><h2>Linux Fundamentals</h2><p class="muted">Linux commands and filesystem.</p><button class="btn" data-go="rooms">Explore</button></div>
-  <div class="card"><span class="tag">DEFENSE</span><h2>Blue Team</h2><p class="muted">Monitoring and defensive security.</p><button class="btn" data-go="rooms">Explore</button></div>
-  <div class="card"><span class="tag">WEB</span><h2>Web Security</h2><p class="muted">HTTP and browser security.</p><button class="btn" data-go="rooms">Explore</button></div>
-  <div class="card"><span class="tag">NETWORK</span><h2>Networking</h2><p class="muted">IP, DNS and network concepts.</p><button class="btn" data-go="rooms">Explore</button></div>
+  <div class="card"><span class="tag">BEGINNER</span><h2>Linux Fundamentals</h2><p class="muted">Files, directories, permissions and shell basics.</p><button class="btn" onclick="openLesson('Linux Fundamentals')">Start course</button></div>
+  <div class="card"><span class="tag">BEGINNER</span><h2>Networking</h2><p class="muted">IP, DNS, ports, protocols and routing.</p><button class="btn" onclick="openLesson('Networking Basics')">Start course</button></div>
+  <div class="card"><span class="tag">INTERMEDIATE</span><h2>Web Security</h2><p class="muted">HTTP, cookies, sessions and secure design.</p><button class="btn" onclick="openLesson('Web Security')">Start course</button></div>
+  <div class="card"><span class="tag">BEGINNER</span><h2>Digital Safety</h2><p class="muted">Privacy, phishing awareness and passwords.</p><button class="btn" onclick="openLesson('Digital Safety')">Start course</button></div>
+  <div class="card"><span class="tag">BEGINNER</span><h2>Python Basics</h2><p class="muted">Programming concepts for beginners.</p><button class="btn" onclick="openLesson('Python Basics')">Start course</button></div>
+  <div class="card"><span class="tag">INTERMEDIATE</span><h2>Security Concepts</h2><p class="muted">Risk, defense, updates and access control.</p><button class="btn" onclick="openLesson('Security Concepts')">Start course</button></div>
  </div>
+ <div class="card" id="lessonBox"><h2>Course lesson</h2><p class="muted">Choose a course to see its lesson.</p></div>
 </section>
 
-<section class="page" id="rooms">
- <h1>Training Rooms</h1>
- <p class="muted">Complete the exercises to earn XP.</p>
- <div class="grid" id="roomList"></div>
-</section>
-
-<section class="page" id="task">
- <h1 id="taskTitle">Training Room</h1>
+<section id="roadmap" class="page">
+ <h1>Learning Roadmap</h1><p class="sub">Your path from beginner to advanced concepts.</p>
  <div class="card">
-  <p id="taskDesc" class="muted"></p>
-  <h2 id="taskQuestion"></h2>
-  <input id="taskAnswer" placeholder="Your answer">
-  <button class="btn" id="submitTask">Check Answer</button>
-  <p id="taskMessage" class="green"></p>
-  <button class="btn secondary" data-go="rooms">Back to Rooms</button>
+  <div class="room"><span class="badge">01 · BEGINNER</span><h2>Computer & Linux Basics</h2><p class="muted">Understand operating systems, files and terminal basics.</p></div>
+  <div class="room"><span class="badge">02 · BEGINNER</span><h2>Networking Foundations</h2><p class="muted">Learn IP addresses, DNS, TCP and HTTP.</p></div>
+  <div class="room"><span class="badge">03 · INTERMEDIATE</span><h2>Web Security Fundamentals</h2><p class="muted">Learn common web risks and defensive practices.</p></div>
+  <div class="room"><span class="badge">04 · INTERMEDIATE</span><h2>Defensive Security</h2><p class="muted">Logs, updates, access control and incident response.</p></div>
+  <div class="room"><span class="badge">05 · ADVANCED</span><h2>Authorized CTF Practice</h2><p class="muted">Practice only in dedicated training environments.</p></div>
  </div>
 </section>
 
-<section class="page" id="ctf">
- <h1>Daily CTF</h1>
+<section id="ctf" class="page">
+ <h1>CTF Arena ⚑</h1><p class="sub">Educational challenges in fictional training environments.</p>
  <div class="card">
-  <span class="tag">50 XP · BEGINNER</span>
-  <h2>Linux Challenge</h2>
-  <p>Which command displays the current working directory?</p>
-  <input id="ctfAnswer" placeholder="Enter your answer">
-  <button class="btn" id="ctfSubmit">Submit</button>
-  <p id="ctfMessage" class="green"></p>
- </div>
-</section>
-
-<section class="page" id="roadmap">
- <h1>Cybersecurity Roadmap</h1>
- <div class="card"><h2>01. Computer Basics</h2><p class="muted">Operating systems and computer concepts.</p></div>
- <div class="card"><h2>02. Networking</h2><p class="muted">IP addresses, DNS, HTTP and ports.</p></div>
- <div class="card"><h2>03. Linux</h2><p class="muted">Terminal, files and permissions.</p></div>
- <div class="card"><h2>04. Security Fundamentals</h2><p class="muted">Authentication, encryption and defense.</p></div>
- <div class="card"><h2>05. Legal Practice Labs</h2><p class="muted">Practice in authorized isolated environments.</p></div>
-</section>
-
-<section class="page" id="tutor">
- <h1>AI Cyber Tutor</h1>
- <div class="card">
-  <div id="chat"><div class="msg">Tutor: Welcome! Ask me about Linux, DNS, HTTP or security basics.</div></div>
-  <input id="question" placeholder="Ask a question...">
-  <button class="btn" id="askTutor">Send</button>
-  <p class="muted small">Educational demo. A real AI tutor requires a protected backend API.</p>
- </div>
-</section>
-
-<section class="page" id="kali">
- <h1>Kali Linux Lab</h1>
- <div class="card">
-  <span class="tag">SERVER NOT CONNECTED</span>
-  <h2>Browser Terminal</h2>
-  <p class="muted">This section is reserved for a real Kali Linux container. A protected server with per-user isolation and authentication is required before remote access can be enabled.</p>
- </div>
-</section>
-
-<section class="page" id="community">
- <h1>Community</h1>
- <div class="card">
-  <h2>Share a learning post</h2>
-  <textarea id="postText" placeholder="Share a learning tip or ask a question..."></textarea>
-  <button class="btn" id="publishPost">Publish</button>
- </div>
- <div id="postList"></div>
- <p class="muted small">This preview stores posts in this browser. A public community requires a database and moderation.</p>
-</section>
-
-<section class="page" id="leaderboard">
- <h1>Leaderboard</h1>
- <div class="card">
-  <table><thead><tr><th>Player</th><th>XP</th><th>Level</th></tr></thead>
-  <tbody id="leaderRows"></tbody></table>
-  <p class="muted small">Local preview. Global ranking requires a shared database.</p>
- </div>
-</section>
-
-<section class="page" id="cert">
- <h1>Certificates</h1>
- <div class="card" id="certificate">
-  <h2 style="text-align:center">CYBER ARENA ACADEMY</h2>
-  <h1 style="text-align:center;margin:35px 0">Certificate of Completion</h1>
-  <p style="text-align:center">Awarded to</p>
-  <h2 id="certName" style="text-align:center;color:var(--green)">Learner</h2>
-  <p style="text-align:center">For completing introductory learning activities.</p>
-  <p style="text-align:center">Educational preview — not an accredited qualification.</p>
- </div>
- <button class="btn" id="printCert">Print Certificate</button>
- <p class="muted" id="certMessage"></p>
-</section>
-
-<section class="page" id="settings">
- <h1>Settings</h1>
- <div class="card">
-  <h2>Language</h2>
-  <select id="language"><option>English</option><option>Français</option><option>العربية</option></select>
-  <p class="muted small">Language selector preview; full translations need to be added.</p>
+  <div class="row"><h2>Challenge 01 — Hidden Message</h2><span class="tag">EASY · 50 XP</span></div>
+  <p>Decode this Base64 text: <b class="blue">Q1lCRVJBUkVOQQ==</b></p>
+  <p class="muted">Hint: Base64 is a text encoding format, not encryption.</p>
+  <input id="flag1" placeholder="Enter decoded answer">
+  <button class="btn" onclick="checkFlag()">Submit answer</button><p id="flagResult" class="muted"></p>
  </div>
  <div class="card">
-  <h2>Local progress</h2>
-  <button class="btn red" id="resetProgress">Reset local progress</button>
+  <div class="row"><h2>Challenge 02 — Networking</h2><span class="tag">EASY · 30 XP</span></div>
+  <p>Which protocol translates domain names into IP addresses?</p>
+  <button class="btn secondary" onclick="quizAnswer(false)">HTTP</button>
+  <button class="btn secondary" onclick="quizAnswer(true)">DNS</button>
+  <button class="btn secondary" onclick="quizAnswer(false)">FTP</button>
+  <p id="quizResult" class="muted"></p>
+ </div>
+ <div class="card">
+  <div class="row"><h2>Challenge 03 — Password Safety</h2><span class="tag">EASY · 25 XP</span></div>
+  <p>Which is the safest password habit?</p>
+  <button class="btn secondary" onclick="passwordQuiz(false)">Reuse one password everywhere</button>
+  <button class="btn secondary" onclick="passwordQuiz(true)">Use unique long passwords</button>
+  <p id="passwordResult" class="muted"></p>
  </div>
 </section>
 
+<section id="kali" class="page">
+ <h1>Kali Linux Lab ⌁</h1><p class="sub">Safe educational terminal simulator. Not a real shell.</p>
+ <div class="card">
+  <div class="row"><h2>Training Terminal</h2><span class="badge">SAFE SIMULATOR</span></div>
+  <div class="terminal">
+   <div class="output" id="terminalOutput">CYBER ARENA TRAINING TERMINAL
+Educational simulation — no real commands executed.
+Type help to view available commands.
+
+student@arena:~$</div>
+   <div class="row" style="gap:6px">
+    <input id="terminalInput" placeholder="Type help..." onkeydown="if(event.key==='Enter')runTerminal()">
+    <button class="btn greenbtn" onclick="runTerminal()">Run</button>
+   </div>
+  </div>
+  <p class="muted">Available: help, whoami, pwd, ls, date, courses, about, clear.</p>
+ </div>
+ <div class="card"><h2>Real Kali connection</h2><p class="muted">A real browser terminal requires a separate authenticated backend, isolated training containers and resource limits. GitHub Pages cannot run Docker itself.</p><span class="badge">Backend not connected</span></div>
+</section>
+
+<section id="ai" class="page">
+ <h1>AI Cyber Tutor ✧</h1><p class="sub">A demo learning assistant for cybersecurity basics.</p>
+ <div class="card">
+  <div id="aiMessages" class="room">🤖 Welcome! Ask me about Linux, networking, CTF, or digital safety.</div>
+  <textarea id="aiQuestion" placeholder="Ask a learning question..."></textarea>
+  <button class="btn" onclick="askTutor()">Ask Tutor</button>
+  <p class="muted">This is a demo tutor. A real AI service needs a protected backend API.</p>
+ </div>
+</section>
+
+<section id="community" class="page">
+ <h1>Community ◉</h1><p class="sub">Share what you learned with other learners.</p>
+ <div class="card"><h2>Create post</h2><textarea id="postText" placeholder="Share your learning progress..."></textarea><button class="btn" onclick="publishPost()">Publish</button></div>
+ <div id="postsList"></div>
+ <p class="muted">Posts in this version are stored in this browser only.</p>
+</section>
+
+<section id="leaderboard" class="page">
+ <h1>Leaderboard ♛</h1><p class="sub">Local demo ranking. Global ranking requires a secure database.</p>
+ <div class="card"><table><thead><tr><th>Rank</th><th>Member</th><th>XP</th></tr></thead><tbody id="leaderRows"></tbody></table></div>
+</section>
+
+<section id="profile" class="page">
+ <h1>My Profile</h1><p class="sub">Your personal Cyber Arena identity.</p>
+ <div class="card">
+  <div class="row" style="justify-content:flex-start">
+   <img id="profileAvatar" class="profilepic" alt="Profile picture">
+   <div><h2 id="profileTitle">Guest</h2><span id="profilePlan" class="badge">FREE MEMBER</span></div>
+  </div>
+  <label>Profile picture</label><input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp" onchange="previewAvatar(event)">
+  <label>Display name</label><input id="displayName" placeholder="Your username">
+  <label>Bio</label><textarea id="bio" placeholder="Write your bio..."></textarea>
+  <button class="btn" onclick="saveProfile()">Save profile</button>
+  <p class="muted">Local profile changes are saved in this browser. Firebase account photo/name can sync when signed in.</p>
+ </div>
+ <div class="card"><h2>My statistics</h2><p id="profileStats" class="muted"></p></div>
+</section>
+
+<section id="achievements" class="page">
+ <h1>Achievements 🏆</h1><p class="sub">Earn badges by learning and completing challenges.</p>
+ <div class="grid">
+  <div class="card"><div class="stat gold">★</div><h3>First Steps</h3><p class="muted">Complete your first lesson.</p><span id="badgeFirst" class="badge">Locked</span></div>
+  <div class="card"><div class="stat blue">⚑</div><h3>CTF Explorer</h3><p class="muted">Complete your first CTF challenge.</p><span id="badgeCTF" class="badge">Locked</span></div>
+  <div class="card"><div class="stat green">◆</div><h3>Level Up</h3><p class="muted">Reach 100 XP.</p><span id="badgeLevel" class="badge">Locked</span></div>
+  <div class="card"><div class="stat purple">✧</div><h3>Daily Learner</h3><p class="muted">Claim a daily mission.</p><span id="badgeDaily" class="badge">Locked</span></div>
+ </div>
+ <div class="card"><h2>My badges</h2><p id="myBadges" class="muted">No badges earned yet.</p></div>
+</section>
+
+<section id="plans" class="page">
+ <h1>Plans & Membership ✦</h1><p class="sub">Choose the learning plan that suits you.</p>
+ <div class="grid2">
+  <div class="card">
+   <span class="badge">START HERE</span><h2>FREE PLAN</h2><div class="price">0 DH</div>
+   <ul class="list"><li>Basic learning paths</li><li>Starter CTF challenges</li><li>Profile and XP</li><li>Safe terminal simulator</li><li>Community demo</li><li>Basic achievements</li></ul>
+   <button class="btn secondary" onclick="selectFree()">Select FREE</button>
+  </div>
+  <div class="card" style="border-color:#8b6be7;background:linear-gradient(145deg,#211b3c,#101a2b)">
+   <span class="badge">✦ POPULAR · PRO</span><h2>PRO PLAN</h2><div class="price">20 DH <small style="font-size:13px">/ month</small></div>
+   <ul class="list"><li>All learning paths</li><li>All CTF challenges</li><li>Advanced progress tracking</li><li>AI tutor when connected</li><li>PRO profile badge</li><li>Extra themes and badges</li><li>Priority missions</li></ul>
+   <button class="btn probtn" onclick="requestPro()">Request PRO activation</button>
+  </div>
+ </div>
+ <div class="card"><h2>Membership status</h2><p id="proStatus" class="muted">FREE membership</p><p class="muted">This is a demo subscription interface. No money is collected. Real payments require a legitimate payment provider and verified server-side activation.</p></div>
+</section>
+
+<section id="admin" class="page">
+ <h1>Admin Dashboard ⚙</h1><p class="sub">Demo administration interface.</p>
+ <div class="grid">
+  <div class="card"><div class="muted">LOCAL POSTS</div><div class="stat" id="adminPosts">0</div></div>
+  <div class="card"><div class="muted">LOCAL XP</div><div class="stat blue" id="adminXP">0</div></div>
+  <div class="card"><div class="muted">PRO REQUEST</div><div class="stat purple" id="adminPro">0</div></div>
+  <div class="card"><div class="muted">COMPLETIONS</div><div class="stat green" id="adminRooms">0</div></div>
+ </div>
+ <div class="card"><h2>PRO request</h2><p id="adminProText" class="muted">No pending request.</p><button class="btn greenbtn" onclick="approveProDemo()">Approve demo activation</button><p class="muted">Demo-only local action. Do not use this as real payment verification or real admin security.</p></div>
+ <div class="card"><h2>Add learning announcement</h2><input id="announcement" placeholder="Announcement title"><button class="btn" onclick="addAnnouncement()">Publish announcement</button><div id="announcementList"></div></div>
+ <div class="card"><h2>Admin security</h2><p class="muted">This page is a frontend demo, not a protected admin system. Real admin access must be enforced by Firebase security rules or a trusted backend. Never rely on hiding a button or a client-side password.</p></div>
+</section>
+
+<section id="settings" class="page">
+ <h1>Settings ☷</h1><p class="sub">Manage your local experience.</p>
+ <div class="card"><h2>Appearance</h2><button class="btn secondary" onclick="toggleTheme()">Toggle Dark / Light Mode</button></div>
+ <div class="card"><h2>Account</h2><p id="authStatus" class="muted">Not signed in.</p><button class="btn secondary" onclick="googleLogin()">Sign in with Google</button><button class="btn secondary" onclick="logout()">Sign out</button></div>
+ <div class="card"><h2>Data</h2><button class="btn secondary" onclick="exportProgress()">Export progress</button> <button class="btn danger" onclick="resetProgress()">Reset local progress</button></div>
+</section>
+
+<footer>CYBER ARENA ULTIMATE © 2026 · Learn ethically. Practice legally.</footer>
+</div>
 </main>
 </div>
 
-<footer>CYBER ARENA PRO · Learn · Practice · Defend</footer>
-<div id="toast"></div>
+<div id="toast" class="toast"></div>
 
 <script type="module">
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,
-onAuthStateChanged,signOut,updateProfile} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
-const config={
- apiKey:"AIzaSyDQyaXJ2rKGVE3FZX27PhyanujJ2pDJXqE",
+const firebaseConfig={
+ apiKey:"AIzaSyDQyaJ2XrKGVE3FZX27PhyanuJj2JXqE",
  authDomain:"cyber-arena-79714.firebaseapp.com",
  projectId:"cyber-arena-79714",
  storageBucket:"cyber-arena-79714.firebasestorage.app",
  messagingSenderId:"232947667480",
- appId:"1:232947667480:web:8c7dfa8fa7e41f40eaa96d"
+ appId:"1:232947667480:web:8c7dfa8fa7e41f40eaa96d",
+ measurementId:"G-L26EKCBY5W"
 };
-const app=initializeApp(config);
-const auth=getAuth(app);
-const storage=getStorage(app);
-const provider=new GoogleAuthProvider();
-const $=id=>document.getElementById(id);
 
-let user=null;
-let xp=Number(localStorage.getItem("ca_xp")||0);
-let completed=JSON.parse(localStorage.getItem("ca_completed")||"[]");
-let posts=JSON.parse(localStorage.getItem("ca_posts")||"[]");
-let active=null;
+let auth=null,storage=null,currentUser=null;
+try{
+ const app=initializeApp(firebaseConfig);
+ auth=getAuth(app);
+ storage=getStorage(app);
+ onAuthStateChanged(auth,user=>{
+  currentUser=user;
+  document.getElementById("loginBtn").classList.toggle("hidden",!!user);
+  document.getElementById("logoutBtn").classList.toggle("hidden",!user);
+  document.getElementById("authStatus").textContent=user?"Signed in as "+user.email:"Not signed in.";
+  if(user){
+   if(user.displayName&&!data.nameChanged)data.name=user.displayName;
+   if(user.photoURL&&!data.avatar)data.avatar=user.photoURL;
+   render();
+  }
+ });
+}catch(e){console.error("Firebase setup:",e)}
+window.googleLogin=async()=>{
+ if(!auth){notify("Firebase initialization failed. Check your config.");return}
+ try{await signInWithPopup(auth,new GoogleAuthProvider());notify("Google login successful")}
+ catch(e){notify("Login error: "+e.code)}
+};
+window.logout=async()=>{
+ if(!auth)return;
+ try{await signOut(auth);notify("Signed out")}
+ catch(e){notify("Logout error")}
+};
+window.uploadAvatarToFirebase=async(file)=>{
+ if(!currentUser||!storage)return null;
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const imageRef=ref(storage,"avatars/"+currentUser.uid+"/"+Date.now()+"_"+safeName);
+ await uploadBytes(imageRef,file);
+ return await getDownloadURL(imageRef);
+};
+</script>
 
-const rooms=[
- {id:"linux",name:"Linux Fundamentals",xp:100,desc:"Learn the Linux filesystem.",q:"Which command displays the current directory?",a:"pwd"},
- {id:"network",name:"Networking Basics",xp:100,desc:"Learn DNS basics.",q:"What does DNS stand for?",a:"domain name system"},
- {id:"web",name:"Web Fundamentals",xp:100,desc:"Learn secure web browsing.",q:"Which protocol is commonly used for secure websites?",a:"https"},
- {id:"defense",name:"Blue Team Basics",xp:150,desc:"Learn account protection.",q:"What does MFA stand for?",a:"multi factor authentication"},
- {id:"security",name:"Security Fundamentals",xp:150,desc:"Learn password safety.",q:"What should you use for every online account?",a:"unique passwords"}
-];
-
-function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
-function level(){return Math.floor(xp/200)+1}
-function saveProgress(){
- localStorage.setItem("ca_xp",xp);
- localStorage.setItem("ca_completed",JSON.stringify(completed));
+<script>
+const DEFAULT={
+ xp:0,rooms:[],badges:[],name:"Guest",nameChanged:false,bio:"",
+ avatar:"",plan:"FREE",posts:[],proRequest:false,missionDate:"",
+ announcements:[]
+};
+let data;
+try{data={...DEFAULT,...JSON.parse(localStorage.getItem("cyberArenaUltimate")||"{}")}}
+catch(e){data={...DEFAULT}}
+let pendingAvatar=null;
+function persist(){localStorage.setItem("cyberArenaUltimate",JSON.stringify(data));render()}
+function notify(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",3000);
+}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
  render();
 }
-function badges(){
- let b=[];
- if(completed.length>=1)b.push(["🌱","First Steps"]);
- if(completed.length>=3)b.push(["🎯","Room Explorer"]);
- if(completed.length>=5)b.push(["🏆","Cyber Learner"]);
- if(xp>=500)b.push(["⭐","XP Champion"]);
- return b;
+function addXP(n){
+ data.xp+=n;
+ if(data.xp>=100&&!data.badges.includes("Level Up"))data.badges.push("Level Up");
+ persist();notify("+"+n+" XP earned!");
+}
+function dailyMission(){
+ const today=new Date().toISOString().slice(0,10);
+ if(data.missionDate===today){notify("Daily mission already claimed.");return}
+ data.missionDate=today;
+ if(!data.badges.includes("Daily Learner"))data.badges.push("Daily Learner");
+ addXP(25);
+}
+function completeRoom(name,xp){
+ if(data.rooms.includes(name)){notify("Already completed.");return}
+ data.rooms.push(name);
+ if(!data.badges.includes("First Steps"))data.badges.push("First Steps");
+ addXP(xp);
+}
+function openLesson(name){
+ const lessons={
+ "Linux Fundamentals":"Linux is an operating system. Learn how files, folders, users and permissions work. Practice basic commands in a safe local environment.",
+ "Networking Basics":"Learn IP addresses, DNS, TCP, UDP, ports and how data moves between devices.",
+ "Web Security":"Learn HTTP, cookies, sessions, secure input handling and common web security principles.",
+ "Digital Safety":"Use unique passwords, enable multi-factor authentication, keep software updated and recognize suspicious messages.",
+ "Python Basics":"Learn variables, data types, conditions, loops and functions using small educational examples.",
+ "Security Concepts":"Understand confidentiality, integrity, availability, risk assessment and defense in depth."
+ };
+ const box=document.getElementById("lessonBox");
+ box.innerHTML="<h2>"+escapeHTML(name)+"</h2><p>"+escapeHTML(lessons[name]||"Introduction to this learning path.")+"</p><div class='room'><b>Learning objective</b><p class='muted'>Understand the concept, take notes and practice only in authorized training environments.</p><button class='btn' id='finishLessonBtn'>Mark lesson complete · +20 XP</button></div>";
+ document.getElementById("finishLessonBtn").onclick=()=>completeRoom(name,20);
+}
+function checkFlag(){
+ const v=document.getElementById("flag1").value.trim().toUpperCase();
+ if(v==="CYBERARENA"){
+  document.getElementById("flagResult").textContent="Correct! You decoded the training message.";
+  completeRoom("Hidden Message",50);
+ }else document.getElementById("flagResult").textContent="Not correct yet. Check the Base64 decoding.";
+}
+function quizAnswer(correct){
+ document.getElementById("quizResult").textContent=correct?"Correct! DNS resolves domain names to IP addresses.":"Try again.";
+ if(correct)completeRoom("Networking Quiz",30);
+}
+function passwordQuiz(correct){
+ document.getElementById("passwordResult").textContent=correct?"Correct! Unique long passwords are safer.":"Try again.";
+ if(correct)completeRoom("Password Safety",25);
+}
+function runTerminal(){
+ const input=document.getElementById("terminalInput"),out=document.getElementById("terminalOutput");
+ const cmd=input.value.trim().toLowerCase();input.value="";if(!cmd)return;
+ const responses={
+ help:"Available commands:\nhelp\nwhoami\npwd\nls\ndate\ncourses\nabout\nclear",
+ whoami:"student@cyber-arena (simulated user)",
+ pwd:"/home/student (simulated directory)",
+ ls:"lessons/   notes.txt   practice/   README.txt",
+ date:new Date().toString(),
+ courses:"Linux Fundamentals\nNetworking Basics\nWeb Security\nDigital Safety\nPython Basics",
+ about:"Safe educational simulator. No real operating-system commands are executed."
+ };
+ if(cmd==="clear"){out.textContent="CYBER ARENA TRAINING TERMINAL\n";return}
+ out.textContent+="\nstudent@arena:~$ "+escapeHTML(cmd)+"\n"+(responses[cmd]||"Command unavailable in this safe simulator.")+"\n\nstudent@arena:~$";
+}
+function askTutor(){
+ const q=document.getElementById("aiQuestion").value.trim();if(!q)return;
+ const l=q.toLowerCase();let a="Try asking about one topic at a time. I can explain basic Linux, networking, CTF and digital safety concepts.";
+ if(l.includes("linux")||l.includes("kali"))a="Linux is an operating system. Begin with directories, files, permissions and basic terminal concepts. Use a lab you own or have permission to use.";
+ else if(l.includes("network")||l.includes("dns")||l.includes("ip"))a="Networking connects devices. Learn IP addressing, DNS, ports, TCP, UDP and HTTP. DNS helps translate domain names into IP addresses.";
+ else if(l.includes("ctf"))a="CTF stands for Capture The Flag. It is a set of educational puzzles designed to teach security skills in authorized environments.";
+ else if(l.includes("password"))a="Use long, unique passwords for each account, store them in a reputable password manager and enable multi-factor authentication.";
+ else if(l.includes("web"))a="Web security includes protecting user input, sessions, authentication, data and server configuration.";
+ const box=document.getElementById("aiMessages");
+ box.innerHTML+="<p><b>You:</b> "+escapeHTML(q)+"</p><p><b>🤖 Tutor:</b> "+escapeHTML(a)+"</p>";
+ document.getElementById("aiQuestion").value="";
+}
+function publishPost(){
+ const v=document.getElementById("postText").value.trim();if(!v)return;
+ data.posts.unshift({name:data.name,text:v,date:new Date().toLocaleString()});
+ document.getElementById("postText").value="";persist();notify("Post published locally.");
+}
+function previewAvatar(e){
+ const f=e.target.files[0];if(!f)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>2*1024*1024){notify("Choose JPG, PNG or WebP under 2MB.");return}
+ pendingAvatar=f;
+ const reader=new FileReader();reader.onload=()=>{document.getElementById("profileAvatar").src=reader.result};reader.readAsDataURL(f);
+}
+async function saveProfile(){
+ data.name=document.getElementById("displayName").value.trim()||"Guest";
+ data.nameChanged=true;
+ data.bio=document.getElementById("bio").value.trim();
+ if(pendingAvatar){
+  try{
+   if(window.uploadAvatarToFirebase){
+    const url=await window.uploadAvatarToFirebase(pendingAvatar);
+    if(url){data.avatar=url}
+   }
+  }catch(e){notify("Avatar upload failed. Check Firebase Storage rules.");}
+  if(!data.avatar){
+   const reader=new FileReader();
+   reader.onload=()=>{data.avatar=reader.result;persist();};
+   reader.readAsDataURL(pendingAvatar);
+  }
+  if(data.avatar&&window.currentUser){}
+ }
+ try{
+  if(window.updateFirebaseProfile)await window.updateFirebaseProfile(data.name,data.avatar);
+ }catch(e){}
+ persist();notify("Profile saved.");
+}
+function requestPro(){
+ data.proRequest=true;persist();
+ notify("PRO request saved. No payment was taken.");
+}
+function selectFree(){
+ data.plan="FREE";persist();notify("FREE plan selected.");
+}
+function approveProDemo(){
+ if(!data.proRequest){notify("No PRO request found.");return}
+ data.plan="PRO";data.proRequest=false;persist();
+ notify("Demo PRO activated locally. Not payment verified.");
+}
+function addAnnouncement(){
+ const v=document.getElementById("announcement").value.trim();if(!v)return;
+ data.announcements.unshift(v);document.getElementById("announcement").value="";
+ persist();notify("Announcement added locally.");
+}
+function toggleTheme(){
+ const light=document.body.dataset.theme!=="light";
+ document.body.dataset.theme=light?"light":"dark";
+ const vars=light?
+ {"--bg":"#edf3fa","--panel":"#ffffff","--panel2":"#f2f6fc","--line":"#d1dce9","--text":"#132238","--muted":"#60728a"}:
+ {"--bg":"#080d18","--panel":"#101a2b","--panel2":"#14243a","--line":"#273c59","--text":"#edf5ff","--muted":"#91a5c0"};
+ for(const [k,v] of Object.entries(vars))document.documentElement.style.setProperty(k,v);
+}
+function exportProgress(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cyber-arena-progress.json";a.click();URL.revokeObjectURL(a.href);
+}
+function resetProgress(){
+ if(confirm("Reset all local progress? This cannot be undone.")){
+  data={...DEFAULT};persist();notify("Local progress reset.");
+ }
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function render(){
- $("xp").textContent=xp+" XP";
- $("level").textContent=level();
- $("done").textContent=completed.length;
- $("badges").textContent=badges().length;
- $("bar").style.width=Math.min(100,completed.length/rooms.length*100)+"%";
- $("progressText").textContent=Math.round(Math.min(100,completed.length/rooms.length*100))+"% completed";
- $("profileLevel").textContent="LEVEL "+level();
- $("certName").textContent=user?.displayName||"Learner";
- $("leaderRows").innerHTML="<tr><td>"+safe(user?.displayName||"Local Learner")+"</td><td>"+xp+"</td><td>"+level()+"</td></tr>";
- $("badgeList").innerHTML=badges().map(b=>'<div class="card"><h2>'+b[0]+'</h2>'+b[1]+'</div>').join("")||'<p class="muted">Complete rooms to unlock badges.</p>';
+ const level=Math.floor(data.xp/100)+1,progress=data.xp%100;
+ const el=(id)=>document.getElementById(id);
+ el("xpStat").textContent=data.xp;el("levelStat").textContent=level;
+ el("roomsStat").textContent=data.rooms.length;el("badgesStat").textContent=data.badges.length;
+ el("xpLabel").textContent=progress+" / 100 XP";el("xpBar").style.width=progress+"%";
+ el("topName").textContent=data.name;el("profileTitle").textContent=data.name;
+ el("displayName").value=data.name;el("bio").value=data.bio;
+ el("planBadge").textContent=data.plan+" PLAN";el("sidePlan").textContent=data.plan;
+ el("profilePlan").textContent=data.plan+" MEMBER";
+ el("profileStats").textContent=data.xp+" XP · Level "+level+" · "+data.rooms.length+" completions";
+ el("myBadges").textContent=data.badges.length?data.badges.join(" · "):"No badges earned yet.";
+ el("badgeFirst").textContent=data.badges.includes("First Steps")?"Unlocked":"Locked";
+ el("badgeCTF").textContent=data.rooms.some(x=>["Hidden Message","Networking Quiz","Password Safety"].includes(x))?"Unlocked":"Locked";
+ el("badgeLevel").textContent=data.badges.includes("Level Up")?"Unlocked":"Locked";
+ el("badgeDaily").textContent=data.badges.includes("Daily Learner")?"Unlocked":"Locked";
+ el("missionStatus").textContent=data.missionDate===new Date().toISOString().slice(0,10)?"Mission claimed today.":"Ready to claim.";
+ el("recentActivity").textContent=data.rooms.length?data.rooms.slice(-5).reverse().join(" · "):"No activity yet.";
+ el("proStatus").textContent=data.plan==="PRO"?"PRO membership active in this local demo.":data.proRequest?"PRO activation requested — awaiting verification.":"FREE membership.";
+ el("adminPosts").textContent=data.posts.length;el("adminXP").textContent=data.xp;
+ el("adminPro").textContent=data.proRequest?"1":"0";el("adminRooms").textContent=data.rooms.length;
+ el("adminProText").textContent=data.proRequest?"A local PRO request is waiting.":"No pending request.";
+ el("postsList").innerHTML=data.posts.map(p=>"<div class='card'><b>"+escapeHTML(p.name)+"</b><p>"+escapeHTML(p.text)+"</p><span class='muted'>"+escapeHTML(p.date||"Community post")+"</span></div>").join("")||"<div class='card muted'>No posts yet.</div>";
+ el("announcementList").innerHTML=data.announcements.map(x=>"<div class='room'>"+escapeHTML(x)+"</div>").join("");
+ el("leaderRows").innerHTML="<tr><td>1</td><td>"+escapeHTML(data.name)+" (You)</td><td>"+data.xp+" XP</td></tr>";
+ ["topAvatar","profileAvatar"].forEach(id=>{const img=el(id);if(data.avatar)img.src=data.avatar;else img.removeAttribute("src")});
 }
-function safe(s){
- const d=document.createElement("div");d.textContent=s||"";return d.innerHTML;
-}
-function show(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(id)?.classList.add("active");
- document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- window.scrollTo(0,0);
-}
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>show(b.dataset.page));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
-
-function drawRooms(){
- $("roomList").innerHTML=rooms.map(r=>`
- <div class="card room">
- <span class="tag">BEGINNER · ${r.xp} XP</span>
- <h2>${r.name}</h2><p class="muted">${r.desc}</p>
- <button class="btn" data-room="${r.id}">${completed.includes(r.id)?"Completed ✓":"Start Room"}</button>
- </div>`).join("");
- document.querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>startRoom(b.dataset.room));
-}
-function startRoom(id){
- active=rooms.find(r=>r.id===id);
- $("taskTitle").textContent=active.name;
- $("taskDesc").textContent=active.desc;
- $("taskQuestion").textContent=active.q;
- $("taskAnswer").value="";
- $("taskMessage").textContent="";
- show("task");
-}
-$("submitTask").onclick=()=>{
- if(!active)return;
- if($("taskAnswer").value.trim().toLowerCase()!==active.a){
-  $("taskMessage").textContent="Not correct yet. Try again.";return;
- }
- if(completed.includes(active.id)){
-  $("taskMessage").textContent="Already completed.";return;
- }
- completed.push(active.id);xp+=active.xp;saveProgress();drawRooms();
- $("taskMessage").textContent="Correct! +"+active.xp+" XP";
-};
-$("ctfSubmit").onclick=()=>{
- if($("ctfAnswer").value.trim().toLowerCase()!=="pwd"){
-  $("ctfMessage").textContent="Try again.";return;
- }
- if(completed.includes("daily01")){$("ctfMessage").textContent="Already completed.";return}
- completed.push("daily01");xp+=50;saveProgress();
- $("ctfMessage").textContent="Correct! +50 XP";
-};
-
-$("loginBtn").onclick=async()=>{
- $("headerName").textContent="Connecting...";
- try{await signInWithPopup(auth,provider)}
- catch(e){$("headerName").textContent="Login failed: "+e.code;console.error(e)}
-};
-$("logoutBtn").onclick=()=>signOut(auth);
-
-function setAvatar(url){
- $("avatarPreview").src=url||"data:image/svg+xml,"+encodeURIComponent(
- '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#203b50"/><text x="50%" y="56%" text-anchor="middle" font-size="40" fill="#25dfa8">?</text></svg>'
- );
-}
-onAuthStateChanged(auth,u=>{
- user=u;
- $("loginBtn").hidden=!!u;
- $("logoutBtn").hidden=!u;
- $("headerName").textContent=u?(u.displayName||u.email):"Guest";
- $("profileHeading").textContent=u?.displayName||"Guest Player";
- $("profileEmail").textContent=u?.email||"Not signed in";
- $("displayName").value=u?.displayName||"";
- $("bio").value=localStorage.getItem("ca_bio")||"";
- setAvatar(u?.photoURL);
- render();
-});
-$("logoutBtn").onclick=()=>signOut(auth);
-
-$("avatarFile").onchange=()=>{
- const file=$("avatarFile").files[0];
- if(!file)return;
- if(file.size>2*1024*1024){$("profileMessage").textContent="Image must be under 2 MB.";return}
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  $("profileMessage").textContent="Use JPG, PNG or WebP.";return
- }
- setAvatar(URL.createObjectURL(file));
-};
-
-$("saveProfile").onclick=async()=>{
- if(!auth.currentUser){$("profileMessage").textContent="Sign in with Google first.";return}
- const name=$("displayName").value.trim();
- const bio=$("bio").value.trim();
- if(name.length<2){$("profileMessage").textContent="Username must have at least 2 characters.";return}
- const file=$("avatarFile").files[0];
- $("saveProfile").disabled=true;
- $("profileMessage").textContent="Saving profile...";
- try{
-  let photoURL=auth.currentUser.photoURL||null;
-  if(file){
-   const path="avatars/"+auth.currentUser.uid+"/profile";
-   const imageRef=ref(storage,path);
-   await uploadBytes(imageRef,file,{contentType:file.type});
-   photoURL=await getDownloadURL(imageRef);
-  }
-  await updateProfile(auth.currentUser,{displayName:name,photoURL});
-  localStorage.setItem("ca_bio",bio);
-  $("profileHeading").textContent=name;
-  $("headerName").textContent=name;
-  $("profileMessage").textContent="Profile saved successfully!";
-  setAvatar(photoURL);
-  $("avatarFile").value="";
-  render();
- }catch(e){
-  console.error(e);
-  $("profileMessage").textContent="Could not save: "+e.code;
- }
- $("saveProfile").disabled=false;
-};
-
-$("askTutor").onclick=()=>{
- const q=$("question").value.trim();if(!q)return;
- const s=document.createElement("div");s.className="msg";s.textContent="You: "+q;$("chat").append(s);
- let answer="I'm the demo tutor. Ask about Linux, DNS, HTTP, MFA or safe learning.";
- const v=q.toLowerCase();
- if(v.includes("linux"))answer="Linux is an operating system. pwd shows the current directory, ls lists files, and cd changes directories.";
- else if(v.includes("dns"))answer="DNS means Domain Name System. It translates domain names into IP addresses.";
- else if(v.includes("http"))answer="HTTPS is HTTP protected by TLS encryption.";
- else if(v.includes("mfa"))answer="MFA means Multi-Factor Authentication.";
- const a=document.createElement("div");a.className="msg";a.textContent="Tutor: "+answer;$("chat").append(a);
- $("question").value="";$("chat").scrollTop=$("chat").scrollHeight;
-};
-
-function drawPosts(){
- $("postList").innerHTML="";
- posts.slice().reverse().forEach(p=>{
-  const c=document.createElement("div");c.className="card";
-  const h=document.createElement("h3");h.textContent=p.name;
-  const t=document.createElement("p");t.textContent=p.text;
-  c.append(h,t);$("postList").append(c);
- });
-}
-$("publishPost").onclick=()=>{
- const text=$("postText").value.trim();if(!text)return;
- posts.push({name:user?.displayName||"Local Learner",text});
- localStorage.setItem("ca_posts",JSON.stringify(posts));
- $("postText").value="";drawPosts();toast("Post saved locally.");
-};
-$("printCert").onclick=()=>{
- if(completed.filter(x=>x!=="daily01").length<3){
-  $("certMessage").textContent="Complete three rooms first.";return
- }
- show("cert");window.print();
-};
-$("resetProgress").onclick=()=>{
- if(!confirm("Reset all local XP and completed rooms?"))return;
- xp=0;completed=[];saveProgress();drawRooms();toast("Progress reset.");
-};
-$("language").onchange=()=>toast("Full translation is not enabled yet.");
-
-drawRooms();drawPosts();render();setAvatar(null);
+window.showPage=showPage;window.googleLogin=()=>notify("Google login is initialized when Firebase loads. Check your Firebase authorized domains if it fails.");
+window.logout=()=>notify("Use the sign-out button after Firebase has loaded.");
+window.dailyMission=dailyMission;window.openLesson=openLesson;window.checkFlag=checkFlag;
+window.quizAnswer=quizAnswer;window.passwordQuiz=passwordQuiz;window.runTerminal=runTerminal;
+window.askTutor=askTutor;window.publishPost=publishPost;window.previewAvatar=previewAvatar;
+window.saveProfile=saveProfile;window.requestPro=requestPro;window.selectFree=selectFree;
+window.approveProDemo=approveProDemo;window.addAnnouncement=addAnnouncement;
+window.toggleTheme=toggleTheme;window.exportProgress=exportProgress;window.resetProgress=resetProgress;
+render();
 </script>
 </body>
 </html>
