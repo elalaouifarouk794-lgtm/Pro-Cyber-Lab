@@ -251,7 +251,77 @@ main{padding:12px}
 </div>
 
 <div class="right">
-<div class="panel">
+<
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBER ARENA | Kali Lab</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080d18;
+  color:#e5e7eb;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px 7%;
+  background:#101827;
+  border-bottom:1px solid #263449;
+}
+.logo{color:#20d6a0;font-size:23px;font-weight:bold}
+main{max-width:1150px;margin:35px auto;padding:20px}
+h1{color:#20d6a0}
+.panel{
+  background:#101827;
+  border:1px solid #263449;
+  border-radius:12px;
+  padding:20px;
+  margin-top:25px;
+}
+.terminal{
+  width:100%;
+  height:550px;
+  border:1px solid #263449;
+  border-radius:8px;
+  background:#000;
+}
+.status{color:#20d6a0}
+.note{color:#9ca3af;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CYBER ARENA</div>
+</header>
+
+<main>
+  <h1>Kali Linux Lab</h1>
+  <p>Welcome to your cybersecurity training environment.</p>
+
+  <section class="panel">
+    <h3>Kali Linux Terminal
+      <span class="status">● LOCAL LAB</span>
+    </h3>
+
+    <iframe
+      class="terminal"
+      src="http://127.0.0.1:7681"
+      title="Kali Linux Terminal">
+    </iframe>
+
+    <p class="note">
+      Local training environment. Only available on this computer.
+    </p>
+  </section>
+</main>
+
+</body>
+</html>
+div class="panel">
 <h2>⚡ Quick Lab Scanner</h2>
 <p class="sub">Analyze a simulated website configuration.</p>
 <input id="target" placeholder="Enter a lab name">
