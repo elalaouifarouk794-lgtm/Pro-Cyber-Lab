@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:.5em;border-bottom:1px s
 let initializeApp,getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut,sendPasswordResetEmail,getFirestore,collection,getDocs,addDoc,doc,getDoc,setDoc,updateDoc,deleteDoc;
 
 /* ===== CONFIG: paste your Firebase web config (public by design; security comes from firestore.rules) ===== */
-const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+const FIREBASE_CONFIG={apiKey:"AIzaSyDQyaXJ2rKGVE3FZX27PhyanujJ2pDJXqE",authDomain:"cyber-arena-79714.firebaseapp.com",projectId:"cyber-arena-79714",storageBucket:"cyber-arena-79714.firebasestorage.app",messagingSenderId:"232947667480",appId:"1:232947667480:web:3cf4c772027364d5eaa96d"};
 const AI_ENDPOINT="";  // optional: URL of YOUR backend proxy that holds the AI key. Never put a key here.
 const LIVE=!!FIREBASE_CONFIG.apiKey;
 if(LIVE){try{const B='https://www.gstatic.com/firebasejs/10.12.2/',[a,b,c]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
