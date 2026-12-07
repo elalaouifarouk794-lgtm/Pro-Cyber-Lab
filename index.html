@@ -146,7 +146,7 @@ const XPL=60,CH0=[
 {id:'c12',t:'Robots Tell Secrets',l:'Intermediate',xp:150,d:'The web server at 10.10.10.5 hides an admin page. Use curl in the Terminal Lab to find it and read it.',hint:'curl http://10.10.10.5/robots.txt, then fetch the path it mentions.',h:'7242cd3564797c3a7644b346a025e96c7ea1a6519112cce2637181f8b24b6bc2'}];
 const BADGES=[['first','🚩 First Flag',m=>m.ch.length>=1],['hunter','🏴 Flag Hunter',m=>m.ch.length>=3],['learn','📘 Learner',m=>m.done.length>=3],['star','⭐ Rising Star',m=>m.xp>=500],['fire','🔥 3-Day Streak',m=>m.streak>=3],['shell','⌨ Shell Rookie',m=>m.cmds>=10]];
 const lvl=x=>Math.floor(x/200)+1,rid=(p,i)=>p.id+'-'+i;
-const isPro=()=>!!L('pro');
+const plan=()=>L('plan')||(L('pro')?'pro':'free'),isPro=()=>plan()!='free',isUltra=()=>plan()=='ultra',PRICE={pro:20,ultra:50}; // PRICE.ultra is a placeholder: change it
 
 /* ===== gamification ===== */
 async function award(xp,txt,ch){
@@ -249,7 +249,7 @@ views.ctf=async()=>{const cu=(await db.list('challenges')),all=CH0.concat(cu.map
 views.term=()=>{V.innerHTML='<h1>Terminal Lab</h1><div class="banner">This is a simulator running in your browser, not a real shell. It cannot reach real devices or networks.</div><p>Try: <code>ls -a</code>, <code>cat notes.txt</code>, <code>cd /etc</code>, <code>man ls</code>, <code>ping 10.10.10.5</code>, <code>nmap -sV 10.10.10.5</code>, <code>curl http://10.10.10.5/robots.txt</code>. Practice objectives: find the flags for challenges c1 and c4.</p><div id="rt"></div>';mountTerm($('#rt'))};
 
 let emu=null;
-views.real=()=>{V.innerHTML=`<h1>Real Linux Lab</h1><div class="banner">This runs a <b>real Linux kernel</b> emulated by v86 inside your browser tab. It is isolated and has <b>no network access</b>. It is a small Linux, not full Kali, so tools like nmap are not included. Use the Terminal Lab for the simulated Kali tools.</div>
+views.real=()=>{if(!isUltra()){V.innerHTML=lockCard('Ultra');return}V.innerHTML=`<h1>Real Linux Lab</h1><div class="banner">This runs a <b>real Linux kernel</b> emulated by v86 inside your browser tab. It is isolated and has <b>no network access</b>. It is a small Linux, not full Kali, so tools like nmap are not included. Use the Terminal Lab for the simulated Kali tools.</div>
  <div class="row"><button class="btn" data-a="rstart">Start Linux</button><button class="btn o" data-a="rstop">Stop</button><span id="rmsg" class="mu"></span></div>
  <div class="card" style="margin-top:12px;overflow:auto;background:#000"><div id="scr"><div style="white-space:pre;font:14px/14px monospace;color:#ddd"></div><canvas style="display:none"></canvas></div></div>
  <p class="mu">Click the screen to type. First boot can take 10–30 seconds. Needs the v86 files in a <code>v86/</code> folder next to index.html (see README).</p>`};
@@ -268,10 +268,17 @@ views.comm=async()=>{const[ps,an]=await Promise.all([db.list('posts'),db.list('a
  ${cs.map((c,i)=>`<div class="${c.p>=0?'rep':''}" style="margin-top:8px"><b>${esc(c.name)}</b> <span class="mu">${esc(c.text)}</span> <a href="#" data-a="reply" data-id="${p.id}" data-p="${i}">reply</a></div>`).join('')}
  <form data-f="comment" data-id="${p.id}" class="row" style="margin-top:8px"><input name="c" placeholder="Write a comment" required maxlength="400" style="flex:1"><button class="btn s">Comment</button></form></div>`}).join('')||'<div class="card mu">No posts yet. Start the first discussion.</div>'}`};
 
-views.plans=()=>{const p=isPro();V.innerHTML=`<h1>Plans</h1><div class="banner">Demo only. No payment is processed and no card is collected. Real billing needs a secure payment backend.</div><div class="grid">
- <div class="card"><h2>Free</h2><b class="ok" style="font-size:24px">0 DH</b><ul><li>7 learning paths</li><li>CTF Arena</li><li>Terminal Lab</li><li>Community</li></ul><span class="tag">${p?'':'Current plan'}</span></div>
- <div class="card" style="border-color:var(--g)"><h2>Pro</h2><b class="ok" style="font-size:24px">20 DH / month</b><ul><li>Everything in Free</li><li>🔒 Digital Forensics path</li><li>🔒 Cryptography Basics path</li></ul><button class="btn" data-a="pro">${p?'Switch back to Free (demo)':'Try Pro (demo)'}</button></div></div>`};
-
+const lockCard=p=>`<div class="card"><h2>🔒 ${p} plan feature</h2><p class="mu">This is premium content in the demo. Switching plans here is free and takes no payment.</p><a class="btn" href="#/plans">See plans</a></div>`;
+views.plans=()=>{const pl=plan(),card=(k,n,pr,li)=>`<div class="card" style="${k=='ultra'?'border-color:var(--c)':k=='pro'?'border-color:var(--g)':''}"><h2>${n}</h2><b class="ok" style="font-size:24px">${pr}</b><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>${pl==k?'<span class="tag">Current (demo)</span>':`<button class="btn${k=='free'?' o':''}" data-a="plan" data-p="${k}">${k=='free'?'Switch to Free':'Try '+n+' (demo)'}</button>`}</div>`;
+ V.innerHTML=`<h1>Plans</h1><div class="banner">Demo only. No payment is processed, no card or recharge code is collected, and plan changes are stored only in this browser. Prices are placeholders.</div><div class="grid">
+ ${card('free','Free','0 DH',['7 learning paths','CTF Arena','Terminal Lab (Kali tools, simulated)','Community'])}
+ ${card('pro','Pro',PRICE.pro+' DH / month',['Everything in Free','🔒 Digital Forensics path','🔒 Cryptography Basics path'])}
+ ${card('ultra','Ultra',PRICE.ultra+' DH / month',['Everything in Pro','🔒 Real Linux Lab','🔒 Kali-style Desktop','Planned, not built yet: certificates and private labs'])}</div>
+ <h2 class="sec">How real payments would work</h2><div class="card"><p>⚠ Never type a card number into a page like this one. A real checkout is hosted by a payment provider and confirmed by a secure server that unlocks the plan.</p><ul>
+ <li>💳 <b>Mastercard / Visa:</b> needs a provider such as CMI (Morocco), Payzone or PayPal. Check whether Stripe supports your country before relying on it.</li>
+ <li>📱 <b>Mobile money (inwi money, Orange Money…):</b> needs the provider’s merchant API.</li>
+ <li>📞 <b>Phone credit top-up (تعبئة):</b> a website cannot safely verify recharge codes, and they are a common scam method. The legitimate version is carrier billing through an approved aggregator.</li></ul>
+ <p class="mu">Once you choose a provider, a small backend (for example a Cloud Function) must confirm each payment and set the user’s plan in Firestore. Until then this page stays a demo.</p></div>`};
 views.profile=()=>{V.innerHTML=`<h1>Profile</h1><div class="grid"><div class="card"><div class="row"><span id="pav"></span><div><b>${esc(me.name)}</b><br><span class="mu">Level ${lvl(me.xp)} · ${me.role}</span></div></div>
  <form data-f="prof"><label>Username (3–20 chars)</label><input name="n" value="${esc(me.name)}" required minlength="3" maxlength="20"><label>Bio</label><textarea name="b" rows="3" maxlength="200">${esc(me.bio)}</textarea><label>Avatar (image, resized to 96px)</label><input type="file" name="f" accept="image/*"><br><button class="btn">Save profile</button> <span class="err"></span></form></div>
  <div class="card"><h3>Achievements</h3>${BADGES.map(([id,n])=>`<div class="${me.badges.includes(id)?'ok':'mu'}">${me.badges.includes(id)?'':'🔒 '}${n}</div>`).join('')}<h3 class="sec">Account</h3>${LIVE?'<button class="btn o s" data-a="reset">Email me a password reset</button> ':''}<button class="btn d s" data-a="logout">Log out</button></div></div>`;$('#pav').innerHTML=$('#hav').innerHTML};
@@ -292,7 +299,7 @@ const A={
  hint:(d,b)=>{(b.parentElement.querySelector('#hint,.hintx')).textContent='💡 '+d.h},
  logout:async()=>{if(LIVE)await signOut(auth);else{localStorage.removeItem('ca_session');me=null;leave()}},
  reset:async()=>{try{await sendPasswordResetEmail(auth,auth.currentUser.email);toast('Reset email sent')}catch(e){toast(e.message,1)}},
- pro:()=>{S('pro',!isPro());render();toast(isPro()?'Pro demo unlocked (no payment taken)':'Back on Free')},
+ plan:d=>{S('plan',d.p);render();toast('Demo plan: '+d.p+' (no payment taken)')},
  like:async d=>{const p=(await db.list('posts')).find(x=>x.id==d.id),l=p.likes||[];await db.upd('posts',d.id,{likes:l.includes(uid)?l.filter(x=>x!=uid):[...l,uid]});render()},
  delpost:async d=>{if(!confirm('Delete this post?'))return;await db.del('posts',d.id);render()},
  report:async d=>{const r=prompt('Why are you reporting this post? (max 200 chars)');if(!r)return;const p=(await db.list('posts')).find(x=>x.id==d.id);await db.add('reports',{postId:d.id,title:p?.title||'',reason:r.slice(0,200),reporter:uid,t:Date.now()});toast('Report sent to moderators')},
@@ -307,7 +314,7 @@ A.rstart=async()=>{const m=$('#rmsg');if(emu)A.rstop();m.innerHTML='<span class=
   if(ck.includes(false))throw Error('Missing file(s) in v86/: need v86.wasm, seabios.bin, vgabios.bin and linux.iso.');
   emu=new V86({wasm_path:'v86/v86.wasm',memory_size:128*1024*1024,vga_memory_size:2*1024*1024,screen_container:$('#scr'),bios:{url:'v86/seabios.bin'},vga_bios:{url:'v86/vgabios.bin'},cdrom:{url:'v86/linux.iso'},autostart:true});
   m.textContent='Booting… click the screen and wait for the prompt.'}catch(e){m.innerHTML='<span class="err">'+esc(e.message)+'</span>'}};
-views.desk=()=>{V.innerHTML=`<h1>Kali-style Desktop</h1><div class="banner">Simulated desktop: the windows below are part of this website, not a real operating system. Everything stays in your browser and only the lab hosts 10.10.10.5 and 10.10.10.8 exist.</div>
+views.desk=()=>{if(!isUltra()){V.innerHTML=lockCard('Ultra');return}V.innerHTML=`<h1>Kali-style Desktop</h1><div class="banner">Simulated desktop: the windows below are part of this website, not a real operating system. Everything stays in your browser and only the lab hosts 10.10.10.5 and 10.10.10.8 exist.</div>
  <div class="desk" id="desk"><div class="dbar"><b>▣ Applications</b><span id="dclk"></span></div><div class="dic">${[['term','🖥','Terminal'],['files','📁','Files'],['web','🌐','Browser'],['tools','🧰','Tools']].map(([k,i,t])=>`<button data-a="dopen" data-k="${k}"><span>${i}</span>${t}</button>`).join('')}</div></div>`;A.dopen({k:'term'})};
 let zi=10;setInterval(()=>{const c=$('#dclk');if(c)c.textContent=new Date().toLocaleTimeString()},1000);
 function win(title,build,w=460){const d=$('#desk');if(!d)return;const e=document.createElement('div');e.className='win';e.style.cssText=`left:${90+Math.random()*120|0}px;top:${44+Math.random()*60|0}px;width:min(${w}px,92%);z-index:${++zi}`;e.innerHTML=`<div class="wt"><span>${esc(title)}</span><button data-a="dclose" aria-label="Close">✕</button></div><div class="wb"></div>`;d.append(e);build(e.querySelector('.wb'));
