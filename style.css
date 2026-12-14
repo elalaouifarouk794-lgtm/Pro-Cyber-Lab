@@ -1,0 +1,254 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #080d14;
+  --panel: #101923;
+  --panel2: #151f2b;
+  --line: #233342;
+  --text: #e8f0f7;
+  --muted: #8293a4;
+  --green: #38e69b;
+  --blue: #56a8ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+button, select { font: inherit; }
+button { cursor: pointer; }
+
+.sidebar {
+  width: 245px;
+  background: #0c131c;
+  border-right: 1px solid var(--line);
+  padding: 27px 17px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+}
+.brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 48px;
+}
+.brand span { color: var(--green); font-size: 25px; }
+.side-label, .eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.nav {
+  border: 0;
+  background: transparent;
+  color: #aab8c6;
+  text-align: left;
+  padding: 13px;
+  border-radius: 9px;
+  margin: 4px 0;
+}
+.nav:hover, .nav.active {
+  background: #172a29;
+  color: var(--green);
+}
+.side-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 10px var(--green);
+}
+
+main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  padding: 30px 4%;
+  max-width: 1600px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+h1 { font-size: 25px; margin: 7px 0; }
+h2 { font-size: 21px; }
+h3 { font-size: 16px; }
+p { line-height: 1.65; color: var(--muted); }
+.profile { display: flex; gap: 10px; align-items: center; }
+.profile small { display: block; color: var(--muted); margin-top: 4px; }
+.avatar {
+  width: 39px; height: 39px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  background: #19352e; color: var(--green);
+  font-weight: 800;
+}
+.hero {
+  border: 1px solid #23473e;
+  border-radius: 17px;
+  padding: 35px;
+  min-height: 250px;
+  background: radial-gradient(ellipse at 90% 30%, #173c35 0%, transparent 40%), #101d25;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hero h2 { font-size: clamp(25px, 4vw, 39px); margin-bottom: 8px; }
+.hero h2 span { color: var(--green); }
+.hero p { max-width: 560px; }
+.hero-symbol { color: #38e69b; font-size: 110px; opacity: .35; }
+.tag {
+  color: var(--green);
+  font: 11px 'Space Mono', monospace;
+}
+.primary, .secondary {
+  border-radius: 8px;
+  padding: 12px 17px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.primary { background: var(--green); color: #07150f; }
+.primary:hover { filter: brightness(1.1); }
+.secondary { background: var(--panel2); color: var(--text); border-color: var(--line); }
+.full { width: 100%; margin-top: 20px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 22px 0 35px;
+}
+.stat, .panel, .category, .challenge {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 19px;
+}
+.stat small { color: var(--muted); font-size: 10px; letter-spacing: 1px; }
+.stat strong { display: block; font-size: 27px; margin-top: 10px; color: var(--green); }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+.section-head h2 { margin-bottom: 0; }
+.section-head p { margin-top: 5px; font-size: 13px; }
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+.category { transition: .2s; }
+.category:hover { border-color: var(--green); transform: translateY(-2px); }
+.category .symbol { font-size: 25px; }
+.category h3 { margin-bottom: 5px; }
+.category p { font-size: 12px; margin: 0; }
+.page.hidden { display: none; }
+.panel { max-width: 850px; }
+label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #bdcad6;
+  font-size: 13px;
+  font-weight: 600;
+}
+select {
+  width: 100%;
+  padding: 13px;
+  background: #0b131c;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+}
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode {
+  padding: 14px;
+  background: #0b131c;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+}
+.mode.selected { border-color: var(--green); color: var(--green); }
+.muted { font-size: 12px; }
+.lab-result {
+  margin-top: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 23px;
+}
+.lab-result h3 { color: var(--green); }
+.lab-result .objective {
+  background: #0a141d;
+  padding: 14px;
+  border-radius: 8px;
+  color: #d6e2ec;
+}
+.lab-result pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #070c12;
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 8px;
+  color: #a9d7c3;
+  font: 12px/1.7 'Space Mono', monospace;
+}
+.challenge-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+.challenge button { margin-top: 12px; }
+.progress-track {
+  height: 9px; background: #263341;
+  border-radius: 20px; overflow: hidden;
+}
+.progress-track div {
+  width: 0%; height: 100%;
+  background: var(--green); transition: .3s;
+}
+footer {
+  margin-top: 60px; padding: 20px 0;
+  border-top: 1px solid var(--line);
+  color: #657789; font-size: 10px;
+  letter-spacing: 2px;
+}
+@media(max-width:850px) {
+  .sidebar { width: 190px; }
+  main { margin-left: 190px; width: calc(100% - 190px); }
+  .category-grid { grid-template-columns: repeat(2,1fr); }
+  .stats { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:600px) {
+  body { display: block; }
+  .sidebar {
+    position: relative; width: 100%; inset: auto;
+    padding: 15px; display: block;
+  }
+  .brand { margin-bottom: 12px; }
+  .side-label, .side-bottom { display: none; }
+  .nav { display: inline-block; padding: 9px; font-size: 11px; }
+  main { margin: 0; width: 100%; padding: 20px 15px; }
+  .hero { padding: 22px; }
+  .hero-symbol { display: none; }
+  .category-grid, .challenge-list { grid-template-columns: 1fr; }
+  .profile { font-size: 12px; }
+  .mode-grid { grid-template-columns: 1fr; }
+}
